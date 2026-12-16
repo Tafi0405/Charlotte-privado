@@ -9,8 +9,6 @@
 [ext_resource type="Script" uid="uid://dmuhmjeguppjv" path="res://libro.gd" id="7_k8pyd"]
 [ext_resource type="PackedScene" uid="uid://ba1iyh0k3xb1t" path="res://pagina.tscn" id="8_0jdr1"]
 [ext_resource type="Script" uid="uid://bb48hou5pwylt" path="res://pagina.gd" id="9_n3dvd"]
-[ext_resource type="Script" uid="uid://cbv14gsw342v4" path="res://pagina2.gd" id="10_cb3nt"]
-[ext_resource type="Script" uid="uid://fe5pduk3cqls" path="res://pagina3.gd" id="11_p80gq"]
 
 [node name="prueba de check point" type="Node2D" unique_id=1347930227]
 
@@ -44,8 +42,8 @@ script = ExtResource("9_n3dvd")
 
 [node name="Pagina2" parent="." unique_id=1703933741 instance=ExtResource("8_0jdr1")]
 position = Vector2(-588, 385)
-script = ExtResource("10_cb3nt")
+script = ExtResource("9_n3dvd")
 
 [node name="Pagina3" parent="." unique_id=1586883695 instance=ExtResource("8_0jdr1")]
 position = Vector2(-596, -38)
-script = ExtResource("11_p80gq")
+script = ExtResource("9_n3dvd")

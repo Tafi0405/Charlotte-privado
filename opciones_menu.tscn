@@ -28,53 +28,58 @@ texture = SubResource("GradientTexture2D_e1fda")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=405176540]
 layout_mode = 0
-offset_right = 864.0
-offset_bottom = 487.0
+offset_left = 112.0
+offset_top = 14.0
+offset_right = 752.0
+offset_bottom = 472.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1803874367]
 layout_mode = 2
+theme_override_constants/separation = 7
 
 [node name="CONFIGURACIÓN" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1406204293]
 layout_mode = 2
-text = "CONFIGURACIÓN"
 horizontal_alignment = 1
-
-[node name="Pantalla completa" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1935869149]
-layout_mode = 2
-text = "Pantalla completa"
+theme_override_font_sizes/font_size = 24
+text = "Configuración"
 
 [node name="CheckBoxFullscreen" type="CheckBox" parent="PanelContainer/VBoxContainer" unique_id=1066651319]
 layout_mode = 2
+text = "Pantalla completa"
+size_flags_horizontal = 0
 
 [node name="Volumen Música" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1098378867]
 layout_mode = 2
-text = "Volumen de Musica"
+text = "Volumen de la música"
 
 [node name="HSliderMusica" type="HSlider" parent="PanelContainer/VBoxContainer" unique_id=297929722]
 layout_mode = 2
 
 [node name="Volumen SFX" type="Label" parent="PanelContainer/VBoxContainer" unique_id=945422132]
 layout_mode = 2
-text = "Volumen de SFX"
+text = "Volumen de los efectos"
 
 [node name="HSliderSFX" type="HSlider" parent="PanelContainer/VBoxContainer" unique_id=1782664768]
 layout_mode = 2
 
 [node name="Mapeo de Controles" type="Label" parent="PanelContainer/VBoxContainer" unique_id=12964977]
 layout_mode = 2
-text = "Movimientos"
 horizontal_alignment = 1
+text = "Controles"
 
 [node name="GridContainer" type="GridContainer" parent="PanelContainer/VBoxContainer" unique_id=1967363252]
 layout_mode = 2
-columns = 6
+columns = 4
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 8
 
 [node name="Mover Izquierda" type="Label" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=655669612]
 layout_mode = 2
-text = "Mover	 izquierda"
+text = "Mover izquierda"
 
 [node name="BotonRebindIzquierda" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=296506636]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Mover Derecha" type="Label" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1423136370]
 layout_mode = 2
@@ -82,6 +87,7 @@ text = "Mover derecha"
 
 [node name="BotonRebindDerecha" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=2044340516]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Mover arriba" type="Label" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1161953953]
 layout_mode = 2
@@ -89,6 +95,7 @@ text = "Mover arriba"
 
 [node name="BotonRebindArriba" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1638226266]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Mover abajo" type="Label" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=505425759]
 layout_mode = 2
@@ -96,13 +103,15 @@ text = "Mover abajo"
 
 [node name="BotonRebindAbajo" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=756260237]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Interactuar" type="Label" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1355088738]
 layout_mode = 2
-text = "Interactuar objeto/NPC"
+text = "Interactuar"
 
 [node name="BotonRebindInteractuar" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1824262289]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Correr" type="Label" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=781833725]
 layout_mode = 2
@@ -110,7 +119,9 @@ text = "Correr"
 
 [node name="BotonRebindCorrer" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=8312452]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="BotonCerrar" type="Button" parent="PanelContainer/VBoxContainer" unique_id=915543076]
 layout_mode = 2
-text = "Cerrar"
+text = "Guardar y volver"
+size_flags_horizontal = 4

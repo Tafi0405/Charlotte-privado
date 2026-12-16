@@ -5,8 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="3_nyyd1"]
 [ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="4_nyyd1"]
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="5_25egh"]
-[ext_resource type="Script" uid="uid://dq730aiododdl" path="res://area_2d.gd" id="6_25egh"]
-[ext_resource type="Script" uid="uid://4p7bsnb0as1r" path="res://area_2d_2.gd" id="7_fgvqm"]
+[ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="6_25egh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ddicg"]
 size = Vector2(186.5, 49.5)
@@ -49,17 +48,22 @@ polygon = PackedVector2Array(299, 469, 299, 488, 491, 490)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=320746358]
 script = ExtResource("6_25egh")
+next_scene_path = "res://b_room.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1651026835]
 position = Vector2(398.75, 40.25)
 shape = SubResource("RectangleShape2D_ddicg")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=650608924]
-script = ExtResource("7_fgvqm")
+script = ExtResource("6_25egh")
+next_scene_path = "res://Scenes/pafu.tscn"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D2" unique_id=671427264]
 position = Vector2(397, 455.75)
 shape = SubResource("RectangleShape2D_otjec")
 
-[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
-[connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
+[node name="Aparicion" type="Marker2D" parent="Area2D"]
+position = Vector2(397, 150)
+
+[node name="Aparicion" type="Marker2D" parent="Area2D2"]
+position = Vector2(397, 355)

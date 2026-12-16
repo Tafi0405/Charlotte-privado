@@ -3,29 +3,70 @@
 [ext_resource type="Script" uid="uid://dtav3erampunq" path="res://caja_dialogo.gd" id="1_ks8wp"]
 
 [node name="CajaDialogo" type="CanvasLayer" unique_id=92229597]
+layer = 5
 script = ExtResource("1_ks8wp")
 
 [node name="PanelDialogo" type="Panel" parent="." unique_id=885190163]
-offset_left = 8.0
-offset_top = 302.0
-offset_right = 855.0
-offset_bottom = 415.0
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -166.0
+offset_right = -32.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="TextoDialogo" type="RichTextLabel" parent="PanelDialogo" unique_id=2104741838]
-layout_mode = 0
-offset_right = 840.0
-offset_bottom = 104.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 20
+
+[node name="Continuar" type="Label" parent="PanelDialogo"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -38.0
+offset_right = -20.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.765, 0.86, 1)
+text = "E ▸"
+horizontal_alignment = 2
 
 [node name="OpcionesContainer" type="HBoxContainer" parent="PanelDialogo" unique_id=1757697732]
-layout_mode = 0
-offset_left = 594.0
-offset_top = 113.0
-offset_right = 624.0
-offset_bottom = 168.0
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -56.0
+offset_right = -24.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="BotonOpcion1" type="Button" parent="PanelDialogo/OpcionesContainer" unique_id=1464472189]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="BotonOpcion2" type="Button" parent="PanelDialogo/OpcionesContainer" unique_id=614486122]
 layout_mode = 2
+size_flags_horizontal = 3

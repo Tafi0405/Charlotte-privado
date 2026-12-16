@@ -583,6 +583,7 @@ sources/4 = SubResource("TileSetAtlasSource_8wyih")
 radius = 46.818798
 
 [node name="Node2D" type="Node2D" unique_id=1664370022]
+texture_filter = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=150018770]
 scale = Vector2(5.055, 5.055)

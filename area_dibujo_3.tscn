@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://d2jkaxxkqyw85"]
 
-[ext_resource type="Script" uid="uid://cxfvuv3bul0lr" path="res://area_dibujo_3.gd" id="1_g51u6"]
+[ext_resource type="Script" path="res://papel.gd" id="1_g51u6"]
 [ext_resource type="Texture2D" uid="uid://c5wcn187xmwt6" path="res://Assets/Habitacion3/Papel(para los dibujos en H1 y las notas de diario en H2).png" id="1_wrcct"]
-[ext_resource type="Texture2D" uid="uid://cudx5ktha0221" path="res://Assets/room/Dibujo3_H1.drawio.png" id="2_g51u6"]
+[ext_resource type="Texture2D" uid="uid://emsxov0hh3bu" path="res://Assets/room/Dibujo3_H1.png" id="2_g51u6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ddicg"]
 size = Vector2(515, 309.5)
 
 [node name="AreaDibujo3" type="Area2D" unique_id=1651366881]
 script = ExtResource("1_g51u6")
+texto_aviso = "Ver dibujo"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=123631098]
 position = Vector2(963, 261)
@@ -21,6 +22,7 @@ shape = SubResource("RectangleShape2D_ddicg")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1733347075]
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=324536722]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

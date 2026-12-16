@@ -1,0 +1,52 @@
+extends Area2D
+## Hoja que se puede leer: dibujos y páginas del diario.
+## Todas las escenas area_diario_* y area_dibujo_* usan este script.
+
+@export var texto_aviso: String = "Leer"
+
+var _jugador: Node = null
+
+@onready var dibujo_grande: TextureRect = $CanvasLayer/TextureRect
+
+
+func _ready() -> void:
+	dibujo_grande.visible = false
+	set_process_input(false)
+
+	# Ocupar toda la pantalla, sin deformar la hoja
+	dibujo_grande.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 12)
+	dibujo_grande.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dibujo_grande.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
+	# Oscurecer lo que queda atrás
+	var fondo := ColorRect.new()
+	fondo.color = Color(0, 0, 0, 0.7)
+	fondo.show_behind_parent = true
+	dibujo_grande.add_child(fondo)
+	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, -12)
+
+
+func interactuar(jugador: Node) -> void:
+	_jugador = jugador
+	_jugador.bloquear(true)
+	dibujo_grande.visible = true
+	set_process_input(true)
+
+
+# Solo escucha mientras la hoja está abierta
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("interactuar") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		dibujo_grande.visible = false
+		set_process_input(false)
+		_jugador.bloquear(false)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.acercarse(self, texto_aviso)
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.alejarse(self)

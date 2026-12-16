@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://d2jkaxxkqyw85" path="res://area_dibujo_3.tscn" id="13_rpkj0"]
 [ext_resource type="PackedScene" uid="uid://dja5q4o6armqo" path="res://Dibujo_1.tscn" id="15_nd6i1"]
 [ext_resource type="PackedScene" uid="uid://cl4n87i4gb5k3" path="res://area_diario_1.tscn" id="17_r7et2"]
+[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="90_gui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1mai"]
 size = Vector2(540.678, 344.0677)
@@ -118,7 +119,7 @@ polygon = PackedVector2Array(505, 2, -480, 0, -468, 1192, 493, 1186, 678, 1184, 
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=2052149642]
 script = ExtResource("13_hm1kj")
-next_scene_path = "uid://bh7jln1ysoqeu"
+next_scene_path = "res://Pasillo.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1540690915]
 position = Vector2(585.5, 1117.5)
@@ -126,3 +127,11 @@ shape = SubResource("RectangleShape2D_5tk0b")
 
 [node name="Area2D3" parent="." unique_id=531890779 instance=ExtResource("15_nd6i1")]
 position = Vector2(5, 717)
+
+[node name="Aparicion" type="Marker2D" parent="Area2D"]
+position = Vector2(0, 281.6)
+
+[node name="Aparicion" type="Marker2D" parent="Area2D2"]
+position = Vector2(588, 1010)
+
+[node name="GUI" parent="." instance=ExtResource("90_gui")]

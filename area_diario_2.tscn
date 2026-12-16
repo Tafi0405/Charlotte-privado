@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cm1td8c7enarp"]
 
-[ext_resource type="Script" uid="uid://d3eo4pix0x8lc" path="res://area_diario_2.gd" id="1_nkafb"]
+[ext_resource type="Script" path="res://papel.gd" id="1_nkafb"]
 [ext_resource type="Texture2D" uid="uid://c5wcn187xmwt6" path="res://Assets/Habitacion3/Papel(para los dibujos en H1 y las notas de diario en H2).png" id="2_3j3bc"]
-[ext_resource type="Texture2D" uid="uid://pqwv1k1pt2i7" path="res://Assets/Habitacion2/HojaDiario2_H2.drawio.png" id="3_kx5ik"]
+[ext_resource type="Texture2D" uid="uid://djhtfdhcxnjf4" path="res://Assets/Habitacion3/HojaDiario_H2.png" id="3_kx5ik"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_otjec"]
 size = Vector2(248, 210)

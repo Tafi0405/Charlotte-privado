@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://h6xjte3notaq" path="res://Assets/madera oscura.jpg" id="1_kijln"]
 [ext_resource type="PackedScene" uid="uid://b8ciwep4g21xx" path="res://planta.tscn" id="2_t6b2e"]
-[ext_resource type="Script" uid="uid://c4wikxmtk1dcb" path="res://plant.gd" id="3_21340"]
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="3_hc6nc"]
 [ext_resource type="PackedScene" uid="uid://cmoral3tumpmy" path="res://character_body_2d.tscn" id="4_t6b2e"]
 [ext_resource type="PackedScene" uid="uid://cr3kgrmpaec6m" path="res://drug.tscn" id="6_0g0i5"]
@@ -38,7 +37,6 @@ texture = ExtResource("1_kijln")
 
 [node name="Planta" parent="." instance=ExtResource("2_t6b2e")]
 position = Vector2(75, 398)
-script = ExtResource("3_21340")
 
 [node name="Charlotte" parent="." instance=ExtResource("3_hc6nc")]
 position = Vector2(431, 191)
@@ -46,6 +44,8 @@ position = Vector2(431, 191)
 [node name="Camera2D2" type="Camera2D" parent="Charlotte"]
 zoom = Vector2(0.5, 0.5)
 limit_enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
 
 [node name="Límites" type="StaticBody2D" parent="."]
 position = Vector2(-834, -572)

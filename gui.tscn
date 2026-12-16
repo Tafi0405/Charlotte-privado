@@ -1,46 +1,42 @@
 [gd_scene format=3 uid="uid://cwpmxm2uj3fpj"]
 
-[ext_resource type="Script" uid="uid://dleibv5c5cw28" path="res://toxic.gd" id="1_6lon5"]
 [ext_resource type="Script" uid="uid://bcejren7mmegs" path="res://sanity.gd" id="2_q8o8l"]
+[ext_resource type="Shader" path="res://efecto_pantalla.gdshader" id="3_efecto"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_efecto"]
+shader = ExtResource("3_efecto")
+shader_parameter/locura = 0.0
+shader_parameter/toxicidad = 0.0
 
 [node name="GUI" type="CanvasLayer" unique_id=353000473]
 
-[node name="Toxic" type="Label" parent="." unique_id=872066301]
-anchors_preset = 2
-anchor_top = 1.0
+[node name="Efecto" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_efecto")
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -125.0
-offset_right = 133.0
-offset_bottom = -64.0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 44
-text = "Toxic: "
-
-[node name="ProgressBar" type="ProgressBar" parent="Toxic" unique_id=481546480]
-layout_mode = 0
-offset_left = 131.0
-offset_top = 5.0
-offset_right = 419.0
-offset_bottom = 64.0
-theme_override_font_sizes/font_size = 40
-script = ExtResource("1_6lon5")
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Sanity" type="Label" parent="." unique_id=94723507]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-offset_right = 57.0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 50
-text = "Sanity: "
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 96.0
+offset_bottom = 38.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 18
+text = "Cordura"
+vertical_alignment = 1
 
-[node name="ProgressBar" type="ProgressBar" parent="Sanity" unique_id=1968802002]
+[node name="ProgressBar" type="ProgressBar" parent="Sanity" unique_id=1968802002 node_paths=PackedStringArray("efecto")]
 layout_mode = 0
-offset_left = 162.0
-offset_top = 10.0
-offset_right = 419.0
-offset_bottom = 69.0
-theme_override_font_sizes/font_size = 40
+offset_top = 28.0
+offset_right = 150.0
+offset_bottom = 50.0
 value = 100.0
+show_percentage = false
 script = ExtResource("2_q8o8l")
+efecto = NodePath("../../Efecto")

@@ -1,34 +1,46 @@
 extends CharacterBody2D
+## Enemigo: persigue a Charlotte cuando entra en su zona.
 
-var Charlotte = null
-var move = Vector2.ZERO
-@export var vel = 150 # Es buena práctica usar @export para ajustar la velocidad desde el editor
+@export var vel: float = 150.0
+## Cordura que quita cada golpe. Con 0 solo persigue.
+@export var danio: int = 5
+## Segundos entre un golpe y otro.
+@export var espera_golpe: float = 1.0
+## Distancia a la que alcanza a golpear.
+@export var alcance: float = 225.0
 
-func _ready():
+var _objetivo: Node2D = null
+var _descanso: float = 0.0
+
+
+func _ready() -> void:
 	add_to_group("enemy")
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	# Si no persigue a nadie, no gasta procesador
+	set_physics_process(false)
+
 
 func _physics_process(delta: float) -> void:
-	move = Vector2.ZERO
-	
-	if Charlotte != null:
-		# Usamos global_position para evitar errores si los nodos están dentro de carpetas/padres distintos
-		move = global_position.direction_to(Charlotte.global_position)
-	else:
-		move = Vector2.ZERO
-	
-	# normalized() ya no es estrictamente necesario porque direction_to() devuelve un vector normalizado, 
-	# pero lo multiplicamos por la velocidad y por delta para move_and_collide
-	var movimiento_final = move * vel * delta
-	
-	# move_and_collide modifica el movimiento directamente con física de colisiones
-	move_and_collide(movimiento_final)
-		
+	# Que no ataque mientras Charlotte habla o lee
+	if _objetivo.bloqueado:
+		return
+
+	velocity = global_position.direction_to(_objetivo.global_position) * vel
+	move_and_slide()
+
+	_descanso -= delta
+	if danio > 0 and _descanso <= 0.0 and global_position.distance_to(_objetivo.global_position) <= alcance:
+		_descanso = espera_golpe
+		_objetivo.recibir_golpe(danio, global_position)
+
+
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	# Validamos que el cuerpo que entra sea exactamente tu jugadora
-	if body.name == "charlotte" or body.name == "Charlotte": 
-		Charlotte = body
+	if body.is_in_group("player"):
+		_objetivo = body
+		set_physics_process(true)
+
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
-	# Si el cuerpo que sale es el que estábamos persiguiendo, lo olvidamos
-	if body == Charlotte:
-		Charlotte = null
+	if body == _objetivo:
+		_objetivo = null
+		set_physics_process(false)

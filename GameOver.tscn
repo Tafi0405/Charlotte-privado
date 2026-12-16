@@ -29,18 +29,21 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -125.0
-offset_top = -76.0
+offset_top = -96.0
 offset_right = 125.0
+offset_bottom = -44.0
 grow_horizontal = 2
 grow_vertical = 0
+alignment = 1
+theme_override_constants/separation = 16
 
 [node name="B_volver" type="Button" parent="CanvasLayer/ColorRect/HBoxContainer" unique_id=1379164408]
 layout_mode = 2
-text = "Volver intentar"
+text = "Volver a intentar"
 
 [node name="B_lobby" type="Button" parent="CanvasLayer/ColorRect/HBoxContainer" unique_id=97266548]
 layout_mode = 2
-text = "Volver al lobby"
+text = "Menú principal"
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/ColorRect" unique_id=198046197]
 layout_mode = 1
@@ -58,6 +61,8 @@ grow_vertical = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ColorRect/PanelContainer" unique_id=2123514736]
 layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1334518363]
 modulate = Color(1, 0, 0, 1)

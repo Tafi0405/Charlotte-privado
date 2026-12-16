@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="29_q1ytl"]
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="30_lacmv"]
 [ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="32_pm0kf"]
+[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="90_gui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wu8wq"]
 size = Vector2(327.11865, 764.40674)
@@ -246,3 +247,8 @@ next_scene_path = "res://b_room2.tscn"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1597900079]
 position = Vector2(590, 1119)
 shape = SubResource("RectangleShape2D_y5ypl")
+
+[node name="Aparicion" type="Marker2D" parent="Area2D2"]
+position = Vector2(590, 1010)
+
+[node name="GUI" parent="." instance=ExtResource("90_gui")]

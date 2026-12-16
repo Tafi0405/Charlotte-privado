@@ -1,19 +1,7 @@
 [gd_scene format=3 uid="uid://c7kw10xal687q"]
 
 [ext_resource type="Script" uid="uid://2kepn7h5jun3" path="res://menu_principal.gd" id="1_52w07"]
-[ext_resource type="Texture2D" uid="uid://daxc6ddu1qqtp" path="res://boton jugar.png" id="2_f5lth"]
 [ext_resource type="Texture2D" uid="uid://d27n2ayacd8ap" path="res://charlotte logo.png" id="2_wdymf"]
-[ext_resource type="Texture2D" uid="uid://1hxoqeunpctn" path="res://configuracion.png" id="4_wdymf"]
-[ext_resource type="Texture2D" uid="uid://dmbmpf8u1txat" path="res://Captura de pantalla 2026-09-23 165500.png" id="5_ucc2a"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52w07"]
-bg_color = Color(1, 1, 1, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5lth"]
-bg_color = Color(1, 1, 1, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40ble"]
-bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_wdymf"]
 colors = PackedColorArray(1, 0.6431373, 1, 1, 1, 1, 1, 0)
@@ -58,7 +46,7 @@ offset_right = 357.0
 offset_bottom = 229.75
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 1
+theme_override_constants/separation = 22
 
 [node name="Sprite2D" type="Sprite2D" parent="ColorRect/VBoxContainer" unique_id=296553275]
 position = Vector2(355, 31.5)
@@ -73,32 +61,24 @@ horizontal_alignment = 1
 
 [node name="Bjugar" type="Button" parent="ColorRect/VBoxContainer" unique_id=576139638]
 layout_mode = 2
-theme_override_font_sizes/font_size = 50
-theme_override_styles/hover = SubResource("StyleBoxFlat_52w07")
-toggle_mode = true
-icon = ExtResource("2_f5lth")
-flat = true
-alignment = 2
-icon_alignment = 1
+custom_minimum_size = Vector2(260, 62)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Jugar"
 
 [node name="BConfigurar" type="Button" parent="ColorRect/VBoxContainer" unique_id=279525325]
-modulate = Color(1.0018297, 1.0018297, 1.0018297, 1)
 layout_mode = 2
-theme_override_font_sizes/font_size = 50
-theme_override_styles/hover = SubResource("StyleBoxFlat_f5lth")
-toggle_mode = true
-icon = ExtResource("4_wdymf")
-flat = true
-icon_alignment = 1
+custom_minimum_size = Vector2(260, 62)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Configuración"
 
 [node name="Bsalir" type="Button" parent="ColorRect/VBoxContainer" unique_id=477551765]
 layout_mode = 2
-theme_override_font_sizes/font_size = 50
-theme_override_styles/hover = SubResource("StyleBoxFlat_40ble")
-toggle_mode = true
-icon = ExtResource("5_ucc2a")
-flat = true
-icon_alignment = 1
+custom_minimum_size = Vector2(260, 62)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Salir"
 
 [node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=701314730]
 layout_mode = 0

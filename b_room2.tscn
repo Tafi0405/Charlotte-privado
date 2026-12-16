@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="15_3w3t2"]
 [ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="17_edmed"]
 [ext_resource type="PackedScene" uid="uid://cm1td8c7enarp" path="res://area_diario_2.tscn" id="18_edmed"]
+[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="90_gui"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3w3t2"]
 radius = 76.27124
@@ -154,3 +155,11 @@ next_scene_path = "res://b_room.tscn"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=116327455]
 position = Vector2(-4.698059, 1196.6447)
 shape = SubResource("RectangleShape2D_03sc5")
+
+[node name="Aparicion" type="Marker2D" parent="Area2D"]
+position = Vector2(0, 276.3)
+
+[node name="Aparicion" type="Marker2D" parent="Area2D2"]
+position = Vector2(-3, 1047.0)
+
+[node name="GUI" parent="." instance=ExtResource("90_gui")]

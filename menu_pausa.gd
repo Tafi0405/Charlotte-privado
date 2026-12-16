@@ -5,7 +5,8 @@ func _ready():
 
 func _unhandled_input(event):
 	# "ui_cancel" es la tecla Escape por defecto en Godot
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") and not Transicion.en_curso:
+		get_viewport().set_input_as_handled()
 		toggle_pausa()
 
 func toggle_pausa():
@@ -14,6 +15,8 @@ func toggle_pausa():
 	
 	# Muestra u oculta el menú según el estado de la pausa
 	visible = get_tree().paused
+	if visible:
+		$"Control/VBoxContainer/BotónContinuar".grab_focus()
 
 # Conecta la señal "pressed" de tu botón Continuar a esta función
 func _on_botón_continuar_pressed() -> void:
@@ -21,5 +24,6 @@ func _on_botón_continuar_pressed() -> void:
 
 # Conecta la señal "pressed" de tu botón Salir a esta función
 func _on_botón_salir_pressed() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Menu_principal.tscn")
+	# Conservar la cordura actual al volver a entrar
+	get_tree().get_first_node_in_group("player").save_data()
+	Transicion.cambiar("res://Menu_principal.tscn")

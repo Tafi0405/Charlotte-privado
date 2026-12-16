@@ -32,6 +32,8 @@ position = Vector2(169, 3394)
 [node name="Camera2D" type="Camera2D" parent="Charlotte"]
 zoom = Vector2(0.385, 0.385)
 limit_enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
 
 [node name="MenuPausa" parent="." instance=ExtResource("3_f3lwf")]
 
@@ -133,4 +135,3 @@ script = ExtResource("8_mb686")
 position = Vector2(345.875, -4636.5)
 shape = SubResource("RectangleShape2D_4olpa")
 
-[connection signal="body_entered" from="Teleporter" to="Charlotte" method="_on_teleporter_body_entere"]

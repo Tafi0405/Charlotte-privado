@@ -1,4 +1,3 @@
-
 extends Node2D
 
 signal libro_completo
@@ -50,7 +49,6 @@ func colocar_paginas(jugador: Node) -> bool:
 	if paginas_transferidas <= 0:
 		return false
 
-	print("Libro: ", paginas_colocadas.size(), "/", total_paginas)
 
 	# Actualizar los datos persistentes
 	PlayerData.paginas_colocadas = paginas_colocadas.duplicate()

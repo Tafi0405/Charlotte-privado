@@ -1,86 +1,68 @@
 extends StaticBody2D
 
+const RUTA_DIALOGOS := "res://json/dialogo_1.json"
+
 @export var npc_id: String = "npc_1" # Identificador en el JSON
 @export var caja_dialogo_scene: PackedScene = preload("res://caja_dialogo.tscn")
-var caja_dialogo_instancia = null
 
-var in_conversation: bool = false
-var fase_actual: String = "fase_1"
-var datos_dialogos: Dictionary = {}
+var _fases: Dictionary = {}
+var _antidoto_entregado := false
+var _caja: CanvasLayer
+
 
 func _ready() -> void:
-	cargar_json_dialogos()
-	
-	if caja_dialogo_scene:
-		caja_dialogo_instancia = caja_dialogo_scene.instantiate()
-		add_child(caja_dialogo_instancia)
-		caja_dialogo_instancia.opcion_seleccionada.connect(_on_opcion_seleccionada)
-
-func cargar_json_dialogos() -> void:
-	# Cambiamos la ruta a dialogo_1.json para que apunte al archivo nuevo
-	if FileAccess.file_exists("res://json/dialogo_1.json"):
-		var archivo = FileAccess.open("res://json/dialogo_1.json", FileAccess.READ)
-		var json = JSON.new()
-		var resultado = json.parse(archivo.get_as_text())
-		if resultado == OK:
-			datos_dialogos = json.get_data()
-		else:
-			print("Error al analizar el JSON de diálogos.")
+	var datos = JSON.parse_string(FileAccess.get_file_as_string(RUTA_DIALOGOS))
+	if datos is Dictionary and datos.has(npc_id):
+		_fases = datos[npc_id]
 	else:
-		print("No se encontró el archivo dialogo_1.json en res://")
+		push_error("No hay diálogos para '%s' en %s" % [npc_id, RUTA_DIALOGOS])
 
-func interactuar_con_npc() -> void:
-	if caja_dialogo_instancia == null or datos_dialogos.is_empty():
-		return
+	_caja = caja_dialogo_scene.instantiate()
+	add_child(_caja)
 
-	if not in_conversation:
-		in_conversation = true
-		fase_actual = "fase_1"
-		mostrar_fase_actual()
+	$AreaInteraccion.body_entered.connect(_on_body_entered)
+	$AreaInteraccion.body_exited.connect(_on_body_exited)
 
-func mostrar_fase_actual() -> void:
-	if not datos_dialogos.has(npc_id) or not datos_dialogos[npc_id].has(fase_actual):
-		return
-		
-	var nodo_fase = datos_dialogos[npc_id][fase_actual]
-	
-	if nodo_fase.has("es_final") and nodo_fase["es_final"]:
-		var fue_salteado = await caja_dialogo_instancia.mostrar_texto(nodo_fase["texto"])
-		if not fue_salteado:
-			await get_tree().create_timer(1.5).timeout
-		in_conversation = false
-		caja_dialogo_instancia.ocultar()
-	else:
-		var fue_salteado = await caja_dialogo_instancia.mostrar_opciones(
-			nodo_fase["texto"],
-			nodo_fase["opcion_1_texto"],
-			nodo_fase["opcion_2_texto"]
+
+## Recorre las fases del JSON hasta llegar a un final o hasta que se saltee.
+func interactuar(jugador: Node) -> void:
+	jugador.bloquear(true)
+	var fase := "fase_1"
+
+	while _fases.has(fase):
+		var datos: Dictionary = _fases[fase]
+
+		if datos.get("es_final", false):
+			_aplicar_efecto(datos.get("efecto", ""), jugador)
+			await _caja.mostrar_texto(datos["texto"])
+			break
+
+		var opcion: int = await _caja.preguntar(
+			datos["texto"], datos["opcion_1_texto"], datos["opcion_2_texto"]
 		)
-		if fue_salteado:
-			in_conversation = false
+		if opcion == 0:
+			break
 
-func _on_opcion_seleccionada(opcion: int) -> void:
-	if not in_conversation:
-		return
-		
-	var nodo_fase = datos_dialogos[npc_id][fase_actual]
-	var siguiente_fase = ""
-	var texto_respuesta_charlotte = ""
-	
-	if opcion == 1:
-		siguiente_fase = nodo_fase["opcion_1_siguiente"]
-		texto_respuesta_charlotte = nodo_fase.get("opcion_1_respuesta", "Charlotte: ...")
-	elif opcion == 2:
-		siguiente_fase = nodo_fase["opcion_2_siguiente"]
-		texto_respuesta_charlotte = nodo_fase.get("opcion_2_respuesta", "Charlotte: ...")
-	
-	var fue_salteado = await caja_dialogo_instancia.mostrar_texto(texto_respuesta_charlotte)
-	
-	if fue_salteado:
-		in_conversation = false
-		return
+		var clave := "opcion_%d_" % opcion
+		if not await _caja.mostrar_texto(datos.get(clave + "respuesta", "Charlotte: ...")):
+			break
+		fase = datos[clave + "siguiente"]
 
-	await get_tree().create_timer(1.2).timeout
-	
-	fase_actual = siguiente_fase
-	mostrar_fase_actual()
+	_caja.ocultar()
+	jugador.bloquear(false)
+
+
+func _aplicar_efecto(efecto: String, jugador: Node) -> void:
+	if efecto == "antidoto" and not _antidoto_entregado:
+		_antidoto_entregado = true
+		jugador.add_toxicity(-50)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.acercarse(self, "Hablar")
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.alejarse(self)

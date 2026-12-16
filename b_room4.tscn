@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="29_qxapj"]
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="30_prbda"]
 [ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="31_le72c"]
+[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="90_gui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bdww1"]
 size = Vector2(327.11865, 764.40674)
@@ -233,4 +234,6 @@ position = Vector2(584, 1109)
 shape = SubResource("RectangleShape2D_yk50e")
 
 [node name="Room4Spawn" type="Marker2D" parent="Area2D"]
-position = Vector2(585, 1042)
+position = Vector2(585, 1000)
+
+[node name="GUI" parent="." instance=ExtResource("90_gui")]

@@ -29,6 +29,7 @@
 	},
 	"final_medicina_si": {
 	  "texto": "NPC: Toma esto. Te ayudará con la toxicidad.",
+	  "efecto": "antidoto",
 	  "es_final": true
 	},
 	"final_medicina_no": {

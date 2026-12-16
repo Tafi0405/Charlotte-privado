@@ -201,3 +201,12 @@ animation = &"IdleUp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1851679859]
 shape = SubResource("CircleShape2D_y8cb7")
+
+[node name="Aviso" type="Label" parent="."]
+visible = false
+z_index = 50
+offset_right = 40.0
+offset_bottom = 23.0
+theme_type_variation = &"Aviso"
+text = "E"
+horizontal_alignment = 1
