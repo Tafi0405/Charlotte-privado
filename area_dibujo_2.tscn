@@ -10,6 +10,7 @@ size = Vector2(253.4036, 144.5806)
 [node name="AreaDibujo2" type="Area2D" unique_id=1333927720]
 script = ExtResource("1_3e1aw")
 texto_aviso = "Ver dibujo"
+es_pieza = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=857018526]
 position = Vector2(277.5, 254)

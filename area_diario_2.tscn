@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cm1td8c7enarp"]
 
-[ext_resource type="Script" path="res://papel.gd" id="1_nkafb"]
+[ext_resource type="Script" path="res://diario_roto.gd" id="1_nkafb"]
 [ext_resource type="Texture2D" uid="uid://c5wcn187xmwt6" path="res://Assets/Habitacion3/Papel(para los dibujos en H1 y las notas de diario en H2).png" id="2_3j3bc"]
 [ext_resource type="Texture2D" uid="uid://djhtfdhcxnjf4" path="res://Assets/Habitacion3/HojaDiario_H2.png" id="3_kx5ik"]
 
@@ -9,6 +9,8 @@ size = Vector2(248, 210)
 
 [node name="AreaDiario2" type="Area2D" unique_id=1258561708]
 script = ExtResource("1_nkafb")
+fragmentos = Array[String](["Me saqué un 8 en la prueba de mates. Mamá no dijo nada en la cena. Papá me preguntó \"¿Un 8 nomás?\".", "La licenciada me preguntó cómo estaba y le dije \"bien\". Me dijo que lo escribiera acá.", "Y bueno, no hay nada. Estoy cansado. Nadie me pregunta qué me pasa, solo por qué me bajaron las notas."])
+texto_aviso = "Ver el diario"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1253246783]
 position = Vector2(392, 222)
@@ -38,6 +40,26 @@ grow_vertical = 2
 texture = ExtResource("3_kx5ik")
 expand_mode = 1
 stretch_mode = 3
+
+[node name="Ordenar" type="PanelContainer" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lista" type="VBoxContainer" parent="CanvasLayer/Ordenar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="CanvasLayer/Ordenar/Lista"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "¿En qué orden van las hojas?"
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

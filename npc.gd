@@ -1,19 +1,21 @@
 extends StaticBody2D
+## Uno de los niños. Dice sus líneas, deja elegir cómo tratarlo,
+## guarda esa decisión para el final y vuelve al mapa.
 
-const RUTA_DIALOGOS := "res://json/dialogo_1.json"
+const RUTA_DIALOGOS := "res://json/dialogos.json"
+const MAPA := "res://mapa_mundo.tscn"
 
-@export var npc_id: String = "npc_1" # Identificador en el JSON
+@export var npc_id: String = "sebastien" # Identificador en el JSON
 @export var caja_dialogo_scene: PackedScene = preload("res://caja_dialogo.tscn")
 
-var _fases: Dictionary = {}
-var _antidoto_entregado := false
+var _dialogo: Dictionary = {}
 var _caja: CanvasLayer
 
 
 func _ready() -> void:
 	var datos = JSON.parse_string(FileAccess.get_file_as_string(RUTA_DIALOGOS))
 	if datos is Dictionary and datos.has(npc_id):
-		_fases = datos[npc_id]
+		_dialogo = datos[npc_id]
 	else:
 		push_error("No hay diálogos para '%s' en %s" % [npc_id, RUTA_DIALOGOS])
 
@@ -24,38 +26,28 @@ func _ready() -> void:
 	$AreaInteraccion.body_exited.connect(_on_body_exited)
 
 
-## Recorre las fases del JSON hasta llegar a un final o hasta que se saltee.
 func interactuar(jugador: Node) -> void:
+	if _dialogo.is_empty():
+		return
 	jugador.bloquear(true)
-	var fase := "fase_1"
 
-	while _fases.has(fase):
-		var datos: Dictionary = _fases[fase]
+	# Escape saltea las líneas, pero la decisión siempre la toma el jugador
+	await _caja.mostrar_lineas(_dialogo["inicio"])
+	var opciones: Array = _dialogo["opciones"]
+	var elegida: int = await _caja.preguntar(
+		_dialogo["inicio"].back()["texto"], opciones[0]["texto"], opciones[1]["texto"]
+	)
 
-		if datos.get("es_final", false):
-			_aplicar_efecto(datos.get("efecto", ""), jugador)
-			await _caja.mostrar_texto(datos["texto"])
-			break
+	if elegida == 0:
+		_caja.ocultar()
+		jugador.bloquear(false)
+		return
 
-		var opcion: int = await _caja.preguntar(
-			datos["texto"], datos["opcion_1_texto"], datos["opcion_2_texto"]
-		)
-		if opcion == 0:
-			break
-
-		var clave := "opcion_%d_" % opcion
-		if not await _caja.mostrar_texto(datos.get(clave + "respuesta", "Charlotte: ...")):
-			break
-		fase = datos[clave + "siguiente"]
-
+	var opcion: Dictionary = opciones[elegida - 1]
+	PlayerData.rescatar(npc_id, opcion["resultado"])
+	await _caja.mostrar_lineas(opcion["lineas"])
 	_caja.ocultar()
-	jugador.bloquear(false)
-
-
-func _aplicar_efecto(efecto: String, jugador: Node) -> void:
-	if efecto == "antidoto" and not _antidoto_entregado:
-		_antidoto_entregado = true
-		jugador.add_toxicity(-50)
+	Transicion.cambiar(MAPA)
 
 
 func _on_body_entered(body: Node2D) -> void:

@@ -15,6 +15,7 @@ var _salteado := false
 var _tween: Tween = null
 
 @onready var panel: Panel = $PanelDialogo
+@onready var nombre_label: Label = $PanelDialogo/Nombre
 @onready var texto_label: RichTextLabel = $PanelDialogo/TextoDialogo
 @onready var continuar_label: Label = $PanelDialogo/Continuar
 @onready var opciones: HBoxContainer = $PanelDialogo/OpcionesContainer
@@ -26,6 +27,16 @@ func _ready() -> void:
 	ocultar()
 	boton1.pressed.connect(_elegir.bind(1))
 	boton2.pressed.connect(_elegir.bind(2))
+
+
+## Muestra varias líneas seguidas: [{"quien": ..., "texto": ...}, ...]
+## Devuelve false si el jugador las salteó con Escape.
+func mostrar_lineas(lineas: Array) -> bool:
+	for linea in lineas:
+		nombre_label.text = linea["quien"]
+		if not await mostrar_texto(linea["texto"]):
+			return false
+	return true
 
 
 ## Muestra un texto y espera a que el jugador siga. Devuelve false si lo salteó.

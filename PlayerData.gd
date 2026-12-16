@@ -1,13 +1,17 @@
 extends Node
-## Autoload "PlayerData": estado de Charlotte que se conserva entre escenas.
+## Autoload "PlayerData": el progreso de la partida.
+
+signal pieza_encontrada
 
 const RUTA_PROGRESO := "user://progreso.json"
-const SALUD_MAXIMA := 100
 
-var health: int = SALUD_MAXIMA
-var toxicity: float = 0.0
+## Cómo rescató a cada niño: {"sebastien": "escuchado" o "apurado"}
+var ninos: Dictionary = {}
 
-var nivel_1_completado: bool = false
+## Piezas de puzzles ya encontradas, por ejemplo "b_room/AreaDibujo2"
+var encontrados: Array = []
+
+var intro_vista: bool = false
 
 # Datos del checkpoint
 var posicion_guardada: Vector2 = Vector2.ZERO
@@ -29,13 +33,53 @@ func _ready() -> void:
 	cargar_progreso()
 
 
-func hay_checkpoint_en(ruta_escena: String) -> bool:
-	return escena_guardada != "" and escena_guardada == ruta_escena
+func hay_partida() -> bool:
+	return FileAccess.file_exists(RUTA_PROGRESO)
+
+
+func nueva_partida() -> void:
+	_aplicar({})
+	guardar_progreso()
+
+
+# ==========================================
+# PUZZLES Y NIÑOS
+# ==========================================
+
+func nombre_escena(nodo: Node) -> String:
+	return nodo.get_tree().current_scene.scene_file_path.get_file().get_basename()
+
+
+func id_pieza(nodo: Node) -> String:
+	return nombre_escena(nodo) + "/" + nodo.name
+
+
+func encontrar(id: String) -> void:
+	if encontrados.has(id):
+		return
+	encontrados.append(id)
+	guardar_progreso()
+	pieza_encontrada.emit()
+
+
+func rescatar(nino: String, resultado: String) -> void:
+	ninos[nino] = resultado
+	guardar_progreso()
+
+
+## Para volver a jugar un nivel ya terminado.
+func reiniciar_escenas(escenas: Array) -> void:
+	encontrados = encontrados.filter(func(id): return not id.get_slice("/", 0).get_slice("#", 0) in escenas)
+	guardar_progreso()
 
 
 # ==========================================
 # CHECKPOINT Y MUERTE
 # ==========================================
+
+func hay_checkpoint_en(ruta_escena: String) -> bool:
+	return escena_guardada != "" and escena_guardada == ruta_escena
+
 
 func guardar_checkpoint(jugador: Node) -> void:
 	jugador.save_data()
@@ -47,13 +91,10 @@ func guardar_checkpoint(jugador: Node) -> void:
 func registrar_muerte(causa: String) -> void:
 	causa_muerte = causa
 	escena_muerte = get_tree().current_scene.scene_file_path
-	health = SALUD_MAXIMA
-	toxicity = 0.0
-	guardar_progreso()
 
 
 # ==========================================
-# GUARDAR Y CARGAR PROGRESO
+# GUARDAR Y CARGAR
 # ==========================================
 
 func guardar_progreso() -> void:
@@ -64,9 +105,9 @@ func guardar_progreso() -> void:
 		return
 
 	archivo.store_string(JSON.stringify({
-		"nivel_1_completado": nivel_1_completado,
-		"health": health,
-		"toxicity": toxicity,
+		"ninos": ninos,
+		"encontrados": encontrados,
+		"intro_vista": intro_vista,
 		"posicion_x": posicion_guardada.x,
 		"posicion_y": posicion_guardada.y,
 		"escena": escena_guardada,
@@ -76,26 +117,25 @@ func guardar_progreso() -> void:
 
 
 func cargar_progreso() -> void:
-	if not FileAccess.file_exists(RUTA_PROGRESO):
+	if not hay_partida():
 		return
 
 	var datos = JSON.parse_string(FileAccess.get_file_as_string(RUTA_PROGRESO))
-
-	if not datos is Dictionary:
+	if datos is Dictionary:
+		_aplicar(datos)
+	else:
 		push_error("El archivo de progreso está dañado.")
-		return
 
-	nivel_1_completado = datos.get("nivel_1_completado", false)
 
-	# Una partida guardada nunca puede empezar con Charlotte muerta
-	health = clampi(int(datos.get("health", SALUD_MAXIMA)), 1, SALUD_MAXIMA)
-	toxicity = float(datos.get("toxicity", 0.0))
-
+func _aplicar(datos: Dictionary) -> void:
+	ninos = datos.get("ninos", {})
+	encontrados = datos.get("encontrados", [])
+	intro_vista = datos.get("intro_vista", false)
 	posicion_guardada = Vector2(
 		float(datos.get("posicion_x", 0.0)),
 		float(datos.get("posicion_y", 0.0))
 	)
 	escena_guardada = datos.get("escena", "")
-
 	paginas_en_mano = datos.get("paginas_en_mano", [])
 	paginas_colocadas = datos.get("paginas_colocadas", [])
+	escena_anterior = ""

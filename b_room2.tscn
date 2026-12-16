@@ -18,7 +18,9 @@
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="15_3w3t2"]
 [ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="17_edmed"]
 [ext_resource type="PackedScene" uid="uid://cm1td8c7enarp" path="res://area_diario_2.tscn" id="18_edmed"]
-[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="90_gui"]
+[ext_resource type="PackedScene" path="res://puzzle.tscn" id="91_puzzle"]
+[ext_resource type="Script" path="res://recogible.gd" id="92_rec"]
+[ext_resource type="Texture2D" path="res://Assets/Habitacion2/HojaRota.svg" id="93_hoja"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3w3t2"]
 radius = 76.27124
@@ -132,6 +134,27 @@ position = Vector2(595.00006, 230)
 scale = Vector2(0.76, 0.76)
 next_scene_path = "res://b_room3.tscn"
 
+[node name="HojaRota1" type="Sprite2D" parent="."]
+position = Vector2(345, 735)
+rotation = -0.5
+texture = ExtResource("93_hoja")
+script = ExtResource("92_rec")
+texto_aviso = "Recoger hoja"
+
+[node name="HojaRota2" type="Sprite2D" parent="."]
+position = Vector2(770, 1030)
+rotation = 0.4
+texture = ExtResource("93_hoja")
+script = ExtResource("92_rec")
+texto_aviso = "Recoger hoja"
+
+[node name="HojaRota3" type="Sprite2D" parent="."]
+position = Vector2(860, 590)
+rotation = 1.1
+texture = ExtResource("93_hoja")
+script = ExtResource("92_rec")
+texto_aviso = "Recoger hoja"
+
 [node name="Charlotte" parent="." unique_id=1395865434 instance=ExtResource("14_edmed")]
 position = Vector2(599, 687)
 
@@ -162,4 +185,7 @@ position = Vector2(0, 276.3)
 [node name="Aparicion" type="Marker2D" parent="Area2D2"]
 position = Vector2(-3, 1047.0)
 
-[node name="GUI" parent="." instance=ExtResource("90_gui")]
+[node name="Puzzle" parent="." node_paths=PackedStringArray("puerta") instance=ExtResource("91_puzzle")]
+nombre_piezas = "Hojas"
+hay_que_ordenar = true
+puerta = NodePath("../Area2D")

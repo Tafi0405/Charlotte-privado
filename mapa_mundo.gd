@@ -1,42 +1,80 @@
 extends Control
+## Selector de niveles. Un nivel sin escena todavía no está hecho.
 
-const NIVEL_1 := "res://Scenes/pafu.tscn"
-const NIVEL_2 := "res://Scenes/piso.tscn"
-const NIVEL_3 := "res://Pasillo.tscn" # La casa: pasillo y habitaciones
+const NIVELES := {
+	"TBNiv1": {"nino": "sebastien", "escena": "res://Pasillo.tscn",
+		"escenas": ["b_room", "b_room2", "b_room3"]},
+	"TBNiv2": {"nino": "michelle", "escena": ""},
+	"TBNiv3": {"nino": "damien", "escena": ""},
+	"TBNiv4": {"nino": "alexander", "escena": ""},
+}
+
+var _hablando := false
 
 @onready var botones: Node = $CenterContainer/puffland_mapa_mundp/Sprite2D/botones_niveles
+@onready var _caja: CanvasLayer = preload("res://caja_dialogo.tscn").instantiate()
 
 
 func _ready() -> void:
+	add_child(_caja)
 	PlayerData.escena_anterior = ""
-	_habilitar("TBNiv1", true)
-	_habilitar("TBNiv2", PlayerData.nivel_1_completado)
-	_habilitar("TBNiv3", PlayerData.nivel_1_completado)
-	_habilitar("TBNiv4", false) # Todavía no existe
+
+	for nombre in NIVELES:
+		var boton: TextureButton = botones.get_node(nombre)
+		var disponible: bool = NIVELES[nombre]["escena"] != ""
+		boton.disabled = not disponible
+		boton.focus_mode = Control.FOCUS_ALL if disponible else Control.FOCUS_NONE
+		if not disponible:
+			boton.modulate = Color(0.55, 0.5, 0.6, 0.85)
+		if PlayerData.ninos.has(NIVELES[nombre]["nino"]):
+			boton.get_node("Label").text += " ✓"
+
+	if not PlayerData.intro_vista:
+		PlayerData.intro_vista = true
+		PlayerData.guardar_progreso()
+		await _hablar("despertar")
 	botones.get_node("TBNiv1").grab_focus()
 
 
-func _habilitar(nombre: String, disponible: bool) -> void:
-	var boton: TextureButton = botones.get_node(nombre)
-	boton.disabled = not disponible
-	boton.focus_mode = Control.FOCUS_ALL if disponible else Control.FOCUS_NONE
-	boton.modulate = Color.WHITE if disponible else Color(0.45, 0.45, 0.5, 0.8)
+func _hablar(clave: String) -> void:
+	if _hablando:
+		return
+	_hablando = true
+	var datos = JSON.parse_string(FileAccess.get_file_as_string("res://json/dialogos.json"))
+	await _caja.mostrar_lineas(datos["charlotte"][clave])
+	_caja.ocultar()
+	_hablando = false
+
+
+func _entrar(nombre: String) -> void:
+	if _hablando:
+		return
+	var nivel: Dictionary = NIVELES[nombre]
+	# Si ya lo terminó, lo juega de nuevo desde cero
+	if PlayerData.ninos.has(nivel["nino"]):
+		PlayerData.reiniciar_escenas(nivel["escenas"])
+	Transicion.cambiar(nivel["escena"])
 
 
 func _on_tb_niv_1_pressed() -> void:
-	Transicion.cambiar(NIVEL_1)
+	_entrar("TBNiv1")
 
 
 func _on_tb_niv_2_pressed() -> void:
-	Transicion.cambiar(NIVEL_2)
+	_entrar("TBNiv2")
 
 
 func _on_tb_niv_3_pressed() -> void:
-	Transicion.cambiar(NIVEL_3)
+	_entrar("TBNiv3")
 
 
 func _on_tb_niv_4_pressed() -> void:
-	pass
+	_entrar("TBNiv4")
+
+
+func _on_salida_pressed() -> void:
+	# Cuando estén los 4 niveles, acá se abre el final
+	_hablar("salida_cerrada")
 
 
 func _on_b_atras_pressed() -> void:

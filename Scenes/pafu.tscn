@@ -3,8 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://c03sjgq7ttvrv" path="res://Assets/PuffLand.png" id="1_45wdl"]
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="2_r8le1"]
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="3_f3lwf"]
-[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="4_8j65d"]
-[ext_resource type="PackedScene" uid="uid://cr3kgrmpaec6m" path="res://drug.tscn" id="5_hpo0o"]
 [ext_resource type="PackedScene" uid="uid://cmoral3tumpmy" path="res://character_body_2d.tscn" id="6_v4kml"]
 [ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="7_s05vu"]
 [ext_resource type="Script" uid="uid://cfgtgst8bj8th" path="res://Scenes/teleporter.gd" id="8_mb686"]
@@ -37,8 +35,6 @@ position_smoothing_speed = 7.0
 
 [node name="MenuPausa" parent="." instance=ExtResource("3_f3lwf")]
 
-[node name="GUI" parent="." instance=ExtResource("4_8j65d")]
-
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 position = Vector2(0, -172)
 
@@ -61,42 +57,6 @@ polygon = PackedVector2Array(0, 1, -259, 257, -336, 202, -527, 398, -556, 374, -
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(-976, 2510)
 shape = SubResource("CapsuleShape2D_f3lwf")
-
-[node name="Drug" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-134, 3392)
-
-[node name="Drug2" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-1311, 2573)
-
-[node name="Drug3" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-2012, 3881)
-
-[node name="Drug4" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-4348, 3569)
-
-[node name="Drug5" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-3963, 1851)
-
-[node name="Drug6" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-2503, 1397)
-
-[node name="Drug7" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-948, 627)
-
-[node name="Drug8" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-896, -59)
-
-[node name="Drug9" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-195, -1183)
-
-[node name="Drug10" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-182, -2929)
-
-[node name="Drug11" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(-1886, -3272)
-
-[node name="Drug12" parent="." instance=ExtResource("5_hpo0o")]
-position = Vector2(277, -4500)
 
 [node name="Enemigo" parent="." instance=ExtResource("6_v4kml")]
 position = Vector2(-1951, 2521)
@@ -134,4 +94,3 @@ script = ExtResource("8_mb686")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Teleporter"]
 position = Vector2(345.875, -4636.5)
 shape = SubResource("RectangleShape2D_4olpa")
-

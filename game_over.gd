@@ -9,7 +9,7 @@ func _ready() -> void:
 func _on_b_volver_pressed() -> void:
 	# Reintentar en el mismo lugar donde murió
 	var escena := PlayerData.escena_muerte
-	Transicion.cambiar(escena if escena != "" else "res://Scenes/pafu.tscn")
+	Transicion.cambiar(escena if escena != "" else "res://mapa_mundo.tscn")
 
 
 func _on_b_lobby_pressed() -> void:

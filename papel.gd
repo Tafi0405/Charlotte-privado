@@ -3,6 +3,8 @@ extends Area2D
 ## Todas las escenas area_diario_* y area_dibujo_* usan este script.
 
 @export var texto_aviso: String = "Leer"
+## Si es true, verla cuenta para el puzzle de la habitación.
+@export var es_pieza: bool = false
 
 var _jugador: Node = null
 
@@ -31,6 +33,8 @@ func interactuar(jugador: Node) -> void:
 	_jugador.bloquear(true)
 	dibujo_grande.visible = true
 	set_process_input(true)
+	if es_pieza:
+		PlayerData.encontrar(PlayerData.id_pieza(self))
 
 
 # Solo escucha mientras la hoja está abierta

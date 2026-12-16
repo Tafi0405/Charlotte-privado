@@ -1,8 +1,5 @@
 extends CharacterBody2D
 
-signal healthChange
-signal toxicityChange
-
 const DISTANCIA_INTERACCION := 150.0
 
 @export_group("Movimiento")
@@ -13,19 +10,6 @@ const DISTANCIA_INTERACCION := 150.0
 ## Qué tan rápido frena al soltar las teclas.
 @export var frenado: float = 3600.0
 
-@export_group("Estado")
-@export var maxHealth: int = 100
-@export var maxToxicity: int = 100
-## Segundos caminando para perder 1 de cordura.
-@export var walk_health_interval: float = 5.0
-## Segundos corriendo para perder 1 de cordura.
-@export var run_health_interval: float = 2.5
-## Segundos para que baje 1 de toxicidad.
-@export var toxicity_interval: float = 600.0
-
-var currentHealth: int
-var currentToxicity: float = 0.0
-
 ## Mientras es true no camina ni interactúa (diálogos, hojas abiertas).
 var bloqueado: bool = false
 
@@ -34,8 +18,6 @@ var paginas_en_mano: Array = []
 
 var _mirando: String = "Down"
 var _muerta: bool = false
-var _timer_salud: float = 0.0
-var _timer_toxicidad: float = 0.0
 
 # Cosas con las que puede interactuar ahora: [nodo, texto del cartel]
 var _cercanos: Array = []
@@ -49,8 +31,6 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	currentHealth = PlayerData.health
-	currentToxicity = PlayerData.toxicity
 	paginas_en_mano = PlayerData.paginas_en_mano.duplicate()
 
 	# Esperar a que las puertas de la escena estén listas
@@ -105,11 +85,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	_animar(direccion, corriendo)
-
-	if direccion != Vector2.ZERO:
-		_gastar_cordura(delta, corriendo)
-	if currentToxicity > 0.0:
-		_bajar_toxicidad(delta)
 
 
 func _animar(direccion: Vector2, corriendo: bool) -> void:
@@ -234,67 +209,16 @@ func _agarrar_objeto() -> void:
 
 
 # ==========================================
-# CORDURA Y TOXICIDAD
+# MUERTE Y GUARDADO
 # ==========================================
 
-func _gastar_cordura(delta: float, corriendo: bool) -> void:
-	_timer_salud += delta
-	if _timer_salud >= (run_health_interval if corriendo else walk_health_interval):
-		_timer_salud = 0.0
-		cambiar_cordura(-1)
-
-
-func cambiar_cordura(cantidad: int) -> void:
+func morir(causa: String) -> void:
 	if _muerta:
 		return
-	currentHealth = clampi(currentHealth + cantidad, 0, maxHealth)
-	healthChange.emit()
-	if currentHealth == 0:
-		_morir("Charlotte descendió a la locura... (Cordura agotada)")
-
-
-## Golpe de un enemigo: pierde cordura, retrocede y se pone roja un momento.
-func recibir_golpe(danio: int, desde: Vector2) -> void:
-	velocity = desde.direction_to(global_position) * run_speed * 1.5
-	animated_sprite.modulate = Color(1, 0.35, 0.45)
-	create_tween().tween_property(animated_sprite, "modulate", Color.WHITE, 0.35)
-	cambiar_cordura(-danio)
-
-
-func _bajar_toxicidad(delta: float) -> void:
-	_timer_toxicidad += delta
-	if _timer_toxicidad >= toxicity_interval:
-		_timer_toxicidad = 0.0
-		add_toxicity(-1)
-
-
-func add_toxicity(amount: float) -> void:
-	if _muerta:
-		return
-	currentToxicity = clampf(currentToxicity + amount, 0.0, maxToxicity)
-	toxicityChange.emit()
-
-	if currentToxicity >= maxToxicity:
-		_morir("Charlotte sufrió una sobredosis.")
-	elif (
-		currentToxicity >= maxToxicity * 0.20
-		and not PlayerData.nivel_1_completado
-		and get_tree().current_scene.scene_file_path == "res://Scenes/pafu.tscn"
-	):
-		PlayerData.nivel_1_completado = true
-		save_data()
-		PlayerData.guardar_progreso()
-		bloquear(true)
-		Transicion.cambiar("res://mapa_mundo.tscn")
-
-
-func _morir(causa: String) -> void:
 	_muerta = true
 	PlayerData.registrar_muerte(causa)
 	Transicion.cambiar("res://GameOver.tscn")
 
 
 func save_data() -> void:
-	PlayerData.health = currentHealth
-	PlayerData.toxicity = currentToxicity
 	PlayerData.paginas_en_mano = paginas_en_mano.duplicate()

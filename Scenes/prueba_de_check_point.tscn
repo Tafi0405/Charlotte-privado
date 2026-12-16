@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://h6xjte3notaq" path="res://Assets/madera oscura.jpg" id="1_hqeim"]
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="2_u7tqn"]
-[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="3_f73xk"]
 [ext_resource type="PackedScene" uid="uid://b8ciwep4g21xx" path="res://planta.tscn" id="5_3ewff"]
 [ext_resource type="PackedScene" uid="uid://bijspx4ryk32u" path="res://checkpoint_zone.tscn" id="5_f73xk"]
 [ext_resource type="PackedScene" uid="uid://hotxyrq0kuy2" path="res://libro.tscn" id="6_3yiss"]
@@ -23,8 +22,6 @@ position = Vector2(676, 235)
 
 [node name="Camera2D" type="Camera2D" parent="Charlotte" unique_id=1759815852]
 zoom = Vector2(0.5, 0.5)
-
-[node name="GUI" parent="." unique_id=353000473 instance=ExtResource("3_f73xk")]
 
 [node name="Planta" parent="." unique_id=1332340416 instance=ExtResource("5_3ewff")]
 position = Vector2(497, -25)

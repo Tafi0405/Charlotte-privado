@@ -24,6 +24,4 @@ func _on_botón_continuar_pressed() -> void:
 
 # Conecta la señal "pressed" de tu botón Salir a esta función
 func _on_botón_salir_pressed() -> void:
-	# Conservar la cordura actual al volver a entrar
-	get_tree().get_first_node_in_group("player").save_data()
 	Transicion.cambiar("res://Menu_principal.tscn")

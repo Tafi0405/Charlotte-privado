@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://d2jkaxxkqyw85" path="res://area_dibujo_3.tscn" id="13_rpkj0"]
 [ext_resource type="PackedScene" uid="uid://dja5q4o6armqo" path="res://Dibujo_1.tscn" id="15_nd6i1"]
 [ext_resource type="PackedScene" uid="uid://cl4n87i4gb5k3" path="res://area_diario_1.tscn" id="17_r7et2"]
-[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="90_gui"]
+[ext_resource type="PackedScene" path="res://puzzle.tscn" id="91_puzzle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1mai"]
 size = Vector2(540.678, 344.0677)
@@ -134,4 +134,6 @@ position = Vector2(0, 281.6)
 [node name="Aparicion" type="Marker2D" parent="Area2D2"]
 position = Vector2(588, 1010)
 
-[node name="GUI" parent="." instance=ExtResource("90_gui")]
+[node name="Puzzle" parent="." node_paths=PackedStringArray("puerta") instance=ExtResource("91_puzzle")]
+nombre_piezas = "Dibujos"
+puerta = NodePath("../Area2D")

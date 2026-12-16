@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvwh04nlk3qnf"
-path="res://.godot/imported/drug.png-24a5d5df496ece398fa467fd73af00ad.ctex"
+uid="uid://dkb4awe5bbrm7"
+path="res://.godot/imported/Sebastien_provisorio.svg-3b50b72beb4c308f46929ce9d1937210.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/drug.png"
-dest_files=["res://.godot/imported/drug.png-24a5d5df496ece398fa467fd73af00ad.ctex"]
+source_file="res://Assets/Sebastien_provisorio.svg"
+dest_files=["res://.godot/imported/Sebastien_provisorio.svg-3b50b72beb4c308f46929ce9d1937210.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

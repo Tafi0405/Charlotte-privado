@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cmtibs2die7hs" path="res://Piso pasillo.png" id="1_yydeg"]
 [ext_resource type="Texture2D" uid="uid://c0vb0df5iesrb" path="res://Borde pasillo.png" id="2_7fevf"]
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="3_nyyd1"]
-[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="4_nyyd1"]
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="5_25egh"]
 [ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="6_25egh"]
 
@@ -27,8 +26,6 @@ texture = ExtResource("2_7fevf")
 
 [node name="Charlotte" parent="." unique_id=1185873592 instance=ExtResource("3_nyyd1")]
 position = Vector2(391, 282)
-
-[node name="GUI" parent="." unique_id=353000473 instance=ExtResource("4_nyyd1")]
 
 [node name="MenuPausa" parent="." unique_id=1901257817 instance=ExtResource("5_25egh")]
 
@@ -56,7 +53,7 @@ shape = SubResource("RectangleShape2D_ddicg")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=650608924]
 script = ExtResource("6_25egh")
-next_scene_path = "res://Scenes/pafu.tscn"
+next_scene_path = "res://mapa_mundo.tscn"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D2" unique_id=671427264]
 position = Vector2(397, 455.75)

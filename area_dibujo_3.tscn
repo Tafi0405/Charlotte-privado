@@ -10,6 +10,7 @@ size = Vector2(515, 309.5)
 [node name="AreaDibujo3" type="Area2D" unique_id=1651366881]
 script = ExtResource("1_g51u6")
 texto_aviso = "Ver dibujo"
+es_pieza = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=123631098]
 position = Vector2(963, 261)

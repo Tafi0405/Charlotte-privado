@@ -1,33 +1,98 @@
 {
-	"charlotte_dialogue": "(Ah... ahh...)",
-	"charlotte_dialogue2": "Mi cabeza... ¿Que fue eso?",
-	"charlotte_dialogue3": "Chicos, donde están?",
-	"charlotte_dialogue4": "Tengo que encontrar a los niños.",
-	"charlotte_door_event": "La puerta no se abre... Hay algo mal en esta casa.",
-	"charlotte_door_event2": "No puedo irme y dejarlos atrapados solos",
-	"brother_init_event": "¿Por qué pierdes el tiempo ordenando este desastre?",
-	"brother_init_event2": "Deja todo tirado y vete.",
-	"brother_init_event3": "Ya nada de lo que haga aquí adentro importa.",
-	"brother_init_event4": "Para ellos siempre fui el primer borrador... el que salió mal.",
-	"brother_event_A": "Vi tus trofeos viejos, Sebastien... y las notas.",
-	"brother_event_A2": "Te exigieron ser perfecto desde los seis años.",
-	"brother_event_A3": "Cargar con las expectativas de dos personas que nunca están satisfechas te aplastó...",
-	"brother_event_A4": " pero eso no te convierte en un fracaso.",
-	"brother_event_A5": "Toda mi vida sentí que si no era lo que ellos querían...",
-	"brother_event_A6": " no merecía ni respirar.",
-	"brother_event_A7": "¿Cómo se supone que empiece de cero cuando siento que ya arruiné todo?",
-	"brother_event_A8": "Empezando por ti, no por ellos.",
-	"brother_event_A9": "Su decepción es el reflejo de sus propias frustraciones, no de tu valor.",
-	"brother_event_A10": "Tus decisiones finalmente son tuyas, Sebastien.",
-	"brother_event_A11": "Vamos.",
-	"brother_event_A12": "Nadie...",
-	"brother_event_A13": " nunca se había detenido a mirar lo que me dolía.",
-	"brother_event_A14": "Gracias, Charlie.",
-	"brother_event_B": "Sebastien, no hay tiempo para lamentarse.",
-	"brother_event_B2": "Tienes 24 años, levántate.",
-	"brother_event_B3": "Necesitamos salir de aquí ya.",
-	"brother_event_B4": "Afuera o adentro... da igual.",
-	"brother_event_B5": "El peso me va a seguir a donde sea que vaya.",
-
-	"plant": "Una maceta que contiene una planta, nada interesante."
+	"charlotte": {
+		"despertar": [
+			{
+				"quien": "CHARLOTTE",
+				"texto": "(Ah... ah...) Mi cabeza... ¿Qué fue eso?"
+			},
+			{
+				"quien": "CHARLOTTE",
+				"texto": "¿Chicos?... ¿Dónde están?"
+			},
+			{
+				"quien": "CHARLOTTE",
+				"texto": "Tengo que encontrar a los niños."
+			}
+		],
+		"salida_cerrada": [
+			{
+				"quien": "CHARLOTTE",
+				"texto": "La puerta no se abre... Hay algo mal en esta casa."
+			},
+			{
+				"quien": "CHARLOTTE",
+				"texto": "No puedo irme y dejarlos atrapados solos."
+			}
+		]
+	},
+	"sebastien": {
+		"inicio": [
+			{
+				"quien": "SEBASTIEN",
+				"texto": "¿Por qué pierdes el tiempo ordenando este desastre?... Deja todo tirado y vete."
+			},
+			{
+				"quien": "SEBASTIEN",
+				"texto": "Ya nada de lo que haga aquí adentro importa."
+			},
+			{
+				"quien": "SEBASTIEN",
+				"texto": "Para ellos siempre fui el primer borrador... el que salió mal."
+			}
+		],
+		"opciones": [
+			{
+				"texto": "Sentarme a su lado",
+				"resultado": "escuchado",
+				"lineas": [
+					{
+						"quien": "CHARLOTTE",
+						"texto": "Vi tus trofeos viejos, Sebastien... y las notas. Te exigieron ser perfecto desde los seis años."
+					},
+					{
+						"quien": "CHARLOTTE",
+						"texto": "Cargar con las expectativas de dos personas que nunca están satisfechas te aplastó... pero eso no te convierte en un fracaso."
+					},
+					{
+						"quien": "SEBASTIEN",
+						"texto": "Toda mi vida sentí que si no era lo que ellos querían... no merecía ni respirar."
+					},
+					{
+						"quien": "SEBASTIEN",
+						"texto": "¿Cómo se supone que empiece de cero cuando siento que ya arruiné todo?"
+					},
+					{
+						"quien": "CHARLOTTE",
+						"texto": "Empezando por ti, no por ellos. Su decepción es el reflejo de sus propias frustraciones, no de tu valor."
+					},
+					{
+						"quien": "CHARLOTTE",
+						"texto": "Tus decisiones finalmente son tuyas, Sebastien. Vamos."
+					},
+					{
+						"quien": "SEBASTIEN",
+						"texto": "Nadie... nunca se había detenido a mirar lo que me dolía. Gracias, Charlotte."
+					}
+				]
+			},
+			{
+				"texto": "Sacarlo de acá",
+				"resultado": "apurado",
+				"lineas": [
+					{
+						"quien": "CHARLOTTE",
+						"texto": "Sebastien, no hay tiempo para lamentarse. Tienes 24 años, levántate."
+					},
+					{
+						"quien": "CHARLOTTE",
+						"texto": "Necesitamos salir de aquí ya."
+					},
+					{
+						"quien": "SEBASTIEN",
+						"texto": "Afuera o adentro... da igual. El peso me va a seguir a donde sea que vaya."
+					}
+				]
+			}
+		]
+	}
 }

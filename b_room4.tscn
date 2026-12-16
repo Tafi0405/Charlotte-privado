@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://dxd0khfdub70x" path="res://Assets/Habitacion3/Poster_Asuka_H3.png" id="10_0tnqx"]
 [ext_resource type="Texture2D" uid="uid://c4g53vfonher4" path="res://Assets/Habitacion3/Armario_H3.png" id="11_k7iyu"]
 [ext_resource type="Texture2D" uid="uid://cnkeqv7uhkdpw" path="res://Assets/Habitacion3/PantalondelArmario_H3.png" id="12_p68qf"]
-[ext_resource type="Texture2D" uid="uid://dop2c664stf6m" path="res://Assets/Habitacion3/Acuarela.png" id="13_rwq07"]
 [ext_resource type="Texture2D" uid="uid://v8ko44whd1jx" path="res://Assets/Habitacion3/TachoBasura_H3.png" id="14_0i000"]
 [ext_resource type="Texture2D" uid="uid://kkjm8unv8ifu" path="res://Assets/room/Mesa de noche.png" id="15_fw56p"]
 [ext_resource type="Texture2D" uid="uid://dvrg4sy8vn01r" path="res://Assets/Habitacion3/TachoFideos en la MesitaNoche_H3.png" id="16_8sc4k"]
@@ -26,12 +25,9 @@
 [ext_resource type="Texture2D" uid="uid://bfrdhnpb1usn3" path="res://Assets/Habitacion3/TachoFideos en el Suelo_H3.png" id="24_yfeci"]
 [ext_resource type="Texture2D" uid="uid://stg22xtd7o6a" path="res://Assets/Habitacion2/LataNormal_H2.png" id="25_t81i1"]
 [ext_resource type="Texture2D" uid="uid://7porkwvmmjkq" path="res://Assets/Habitacion2/LataTirada_H2.png" id="26_kcs0p"]
-[ext_resource type="Texture2D" uid="uid://c2twkswc87wth" path="res://Assets/Habitacion3/FotodeViaje_Recogible_H3.png" id="27_aselr"]
-[ext_resource type="Texture2D" uid="uid://c7oku64rkuxv" path="res://Assets/Habitacion3/Medalla_Recogible_H3.png" id="28_rfkpa"]
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="29_qxapj"]
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="30_prbda"]
-[ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="31_le72c"]
-[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="90_gui"]
+[ext_resource type="PackedScene" path="res://sebastien.tscn" id="91_seb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bdww1"]
 size = Vector2(327.11865, 764.40674)
@@ -51,9 +47,6 @@ size = Vector2(179.66103, 235.59326)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bx1ai"]
 size = Vector2(637.2882, 257.62708)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yk50e"]
-size = Vector2(176, 20)
 
 [node name="Node2D" type="Node2D"]
 
@@ -105,10 +98,6 @@ texture = ExtResource("11_k7iyu")
 [node name="PantalondelArmarioH3" type="Sprite2D" parent="PisoHabitacion1/ArmarioH3"]
 position = Vector2(-141.99976, 27.999878)
 texture = ExtResource("12_p68qf")
-
-[node name="Acuarela" type="Sprite2D" parent="PisoHabitacion1/ArmarioH3"]
-position = Vector2(-105, 287)
-texture = ExtResource("13_rwq07")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="PisoHabitacion1/ArmarioH3"]
 
@@ -203,18 +192,13 @@ texture = ExtResource("26_kcs0p")
 position = Vector2(-807, 283)
 texture = ExtResource("26_kcs0p")
 
-[node name="FotodeViajeRecogibleH3" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(-322, -681)
-texture = ExtResource("27_aselr")
-
-[node name="MedallaRecogibleH3" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(553, 317)
-texture = ExtResource("28_rfkpa")
-
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
 polygon = PackedVector2Array(-2, -1, 1169, -4, 1165, 368, 52, 381, 44, 1122, 1120, 1117, 1124, 384, 1172, 386, 1169, 1164, -12, 1166)
+
+[node name="Sebastien" parent="." instance=ExtResource("91_seb")]
+position = Vector2(585, 640)
 
 [node name="Charlotte" parent="." instance=ExtResource("29_qxapj")]
 position = Vector2(579, 1018)
@@ -225,15 +209,3 @@ zoom = Vector2(0.41, 0.41)
 
 [node name="MenuPausa" parent="." instance=ExtResource("30_prbda")]
 
-[node name="Area2D" type="Area2D" parent="."]
-script = ExtResource("31_le72c")
-next_scene_path = "res://b_room3.tscn"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(584, 1109)
-shape = SubResource("RectangleShape2D_yk50e")
-
-[node name="Room4Spawn" type="Marker2D" parent="Area2D"]
-position = Vector2(585, 1000)
-
-[node name="GUI" parent="." instance=ExtResource("90_gui")]

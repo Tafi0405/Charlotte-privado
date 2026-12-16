@@ -46,7 +46,7 @@ offset_right = 357.0
 offset_bottom = 229.75
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 14
 
 [node name="Sprite2D" type="Sprite2D" parent="ColorRect/VBoxContainer" unique_id=296553275]
 position = Vector2(355, 31.5)
@@ -59,23 +59,30 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
 horizontal_alignment = 1
 
-[node name="Bjugar" type="Button" parent="ColorRect/VBoxContainer" unique_id=576139638]
+[node name="BContinuar" type="Button" parent="ColorRect/VBoxContainer"]
 layout_mode = 2
-custom_minimum_size = Vector2(260, 62)
+custom_minimum_size = Vector2(270, 58)
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
-text = "Jugar"
+text = "Continuar"
+
+[node name="Bjugar" type="Button" parent="ColorRect/VBoxContainer" unique_id=576139638]
+layout_mode = 2
+custom_minimum_size = Vector2(270, 58)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Nueva partida"
 
 [node name="BConfigurar" type="Button" parent="ColorRect/VBoxContainer" unique_id=279525325]
 layout_mode = 2
-custom_minimum_size = Vector2(260, 62)
+custom_minimum_size = Vector2(270, 58)
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "Configuración"
 
 [node name="Bsalir" type="Button" parent="ColorRect/VBoxContainer" unique_id=477551765]
 layout_mode = 2
-custom_minimum_size = Vector2(260, 62)
+custom_minimum_size = Vector2(270, 58)
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "Salir"
@@ -98,3 +105,4 @@ texture = SubResource("GradientTexture2D_nnrgo")
 [connection signal="pressed" from="ColorRect/VBoxContainer/Bjugar" to="." method="_on_bjugar_pressed"]
 [connection signal="pressed" from="ColorRect/VBoxContainer/BConfigurar" to="." method="_on_b_configurar_pressed"]
 [connection signal="pressed" from="ColorRect/VBoxContainer/Bsalir" to="." method="_on_bsalir_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/BContinuar" to="." method="_on_b_continuar_pressed"]

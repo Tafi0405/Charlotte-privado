@@ -4,6 +4,8 @@ extends Area2D
 
 @export_file("*.tscn") var next_scene_path: String
 
+var bloqueada: bool = false
+
 
 func _ready() -> void:
 	add_to_group("salida")
@@ -21,8 +23,16 @@ func punto_aparicion() -> Marker2D:
 	return null
 
 
+## La usa el puzzle de la habitación.
+func bloquear(valor: bool) -> void:
+	bloqueada = valor
+	create_tween().tween_property(self, "modulate", Color(0.45, 0.4, 0.5) if valor else Color.WHITE, 0.4)
+
+
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player") and not Transicion.en_curso:
+	if body.is_in_group("player") and bloqueada:
+		get_tree().call_group("puzzle", "avisar_puerta_cerrada")
+	elif body.is_in_group("player") and not Transicion.en_curso:
 		body.save_data()
 		body.bloquear(true)
 		PlayerData.escena_anterior = get_tree().current_scene.scene_file_path

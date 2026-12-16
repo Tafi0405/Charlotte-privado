@@ -4,11 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://b8ciwep4g21xx" path="res://planta.tscn" id="2_t6b2e"]
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="3_hc6nc"]
 [ext_resource type="PackedScene" uid="uid://cmoral3tumpmy" path="res://character_body_2d.tscn" id="4_t6b2e"]
-[ext_resource type="PackedScene" uid="uid://cr3kgrmpaec6m" path="res://drug.tscn" id="6_0g0i5"]
-[ext_resource type="PackedScene" uid="uid://cwpmxm2uj3fpj" path="res://gui.tscn" id="7_18jpq"]
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="8_85bst"]
 [ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="8_lhw8i"]
-[ext_resource type="PackedScene" uid="uid://cbkqehoptonsh" path="res://NPC1.tscn" id="9_ajvis"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kijln"]
 size = Vector2(878, 1)
@@ -70,24 +67,7 @@ shape = SubResource("RectangleShape2D_0g0i5")
 [node name="Enemigo" parent="." instance=ExtResource("4_t6b2e")]
 position = Vector2(1525, -361)
 
-[node name="Drug" parent="." instance=ExtResource("6_0g0i5")]
-position = Vector2(664, 405)
-
-[node name="Drug2" parent="." instance=ExtResource("6_0g0i5")]
-position = Vector2(874, 298)
-
-[node name="Drug3" parent="." instance=ExtResource("6_0g0i5")]
-position = Vector2(1106, 437)
-
-[node name="Drug4" parent="." instance=ExtResource("6_0g0i5")]
-position = Vector2(872, 587)
-
-[node name="Drug5" parent="." instance=ExtResource("6_0g0i5")]
-position = Vector2(598, 613)
-
 [node name="MenuPausa" parent="." instance=ExtResource("8_85bst")]
-
-[node name="GUI" parent="." instance=ExtResource("7_18jpq")]
 
 [node name="Area2D" type="Area2D" parent="."]
 script = ExtResource("8_lhw8i")
@@ -96,6 +76,3 @@ next_scene_path = "res://Scenes/pafu.tscn"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(-830, -518)
 shape = SubResource("RectangleShape2D_ajvis")
-
-[node name="Node2D" parent="." instance=ExtResource("9_ajvis")]
-position = Vector2(-218, -82)
