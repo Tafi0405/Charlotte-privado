@@ -13,6 +13,41 @@ func _ready() -> void:
 	else:
 		_nueva.grab_focus()
 	_nueva.focus_exited.connect(_cancelar_borrado)
+	_animar_entrada()
+
+
+# ==========================================
+# ANIMACIONES
+# ==========================================
+
+## Cae el título y después los botones, uno por uno, con rebote.
+func _animar_entrada() -> void:
+	var logo: Sprite2D = $ColorRect/VBoxContainer/Sprite2D
+	var lugar := logo.position
+	logo.position.y -= 260.0
+	create_tween().tween_property(logo, "position", lugar, 0.8) \
+		.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT).set_delay(0.15)
+
+	var espera := 0.45
+	# Primero el de abajo, así se van apilando sin cruzarse
+	var botones := $ColorRect/VBoxContainer.get_children()
+	botones.reverse()
+	for boton in botones:
+		if not boton is Button or not boton.visible:
+			continue
+		# Mueve solo el dibujo: el contenedor sigue acomodando los botones
+		boton.offset_transform_enabled = true
+		boton.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+		boton.offset_transform_position = Vector2(0, -620)
+		create_tween().tween_property(boton, "offset_transform_position", Vector2.ZERO, 0.85) \
+			.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT).set_delay(espera)
+		espera += 0.14
+		boton.mouse_entered.connect(_agrandar.bind(boton, 1.06))
+		boton.mouse_exited.connect(_agrandar.bind(boton, 1.0))
+
+
+func _agrandar(boton: Button, tamanio: float) -> void:
+	create_tween().tween_property(boton, "offset_transform_scale", Vector2.ONE * tamanio, 0.12)
 
 
 func _on_b_continuar_pressed() -> void:
