@@ -2,7 +2,7 @@ extends Control
 ## Selector de niveles. Un nivel sin escena todavía no está hecho.
 
 const NIVELES := {
-	"TBNiv1": {"nino": "sebastien", "escena": "res://Pasillo.tscn",
+	"TBNiv1": {"nino": "sebastien", "escena": "res://Pasillo.tscn", "retrato": "res://Assets/Sebastien_provisorio.png",
 		"escenas": ["b_room", "b_room2", "b_room3"]},
 	"TBNiv2": {"nino": "michelle", "escena": ""},
 	"TBNiv3": {"nino": "damien", "escena": ""},
@@ -30,12 +30,33 @@ func _ready() -> void:
 			boton.get_node("Label").text += "\n(próximamente)"
 		if PlayerData.ninos.has(NIVELES[nombre]["nino"]):
 			boton.get_node("Label").text += " ✓"
+		if NIVELES[nombre].has("retrato"):
+			_poner_silueta(boton, NIVELES[nombre])
 
 	if not PlayerData.intro_vista:
 		PlayerData.intro_vista = true
 		PlayerData.guardar_progreso()
 		await _hablar("despertar")
 	botones.get_node("TBNiv1").grab_focus()
+
+
+## Silueta negra hasta rescatarlo. Solo recupera el color si lo escuchó.
+func _poner_silueta(boton: Control, nivel: Dictionary) -> void:
+	var recorte := AtlasTexture.new()
+	recorte.atlas = load(nivel["retrato"])
+	recorte.region = Rect2(150, 180, 212, 332)
+	var silueta := TextureRect.new()
+	silueta.texture = recorte
+	silueta.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	silueta.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	silueta.size = Vector2(28, 40)
+	silueta.position = Vector2(-32, 1)
+	silueta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	match PlayerData.ninos.get(nivel["nino"], ""):
+		"escuchado": silueta.modulate = Color.WHITE
+		"apurado": silueta.modulate = Color(0.4, 0.4, 0.5)
+		_: silueta.modulate = Color(0.08, 0.03, 0.1)
+	boton.add_child(silueta)
 
 
 func _hablar(clave: String) -> void:

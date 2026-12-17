@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="5_25egh"]
 [ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="6_25egh"]
 [ext_resource type="PackedScene" uid="uid://db8r632kdv2aj" path="res://Puerta.tscn" id="7_puerta"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/cuadro_familia.svg" id="d_cuadro"]
+[ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
 
 [sub_resource type="RectangleShape2D" id="lado"]
 size = Vector2(120, 2700)
@@ -33,11 +35,13 @@ fill_to = Vector2(1, 0.5)
 color = Color(0.2, 0.17, 0.3, 1)
 
 [node name="Piso1" type="Sprite2D" parent="."]
+self_modulate = Color(1.15, 0.9, 0.72, 1)
 scale = Vector2(1.36, 1.73)
 texture = ExtResource("1_yydeg")
 
 [node name="Piso2" type="Sprite2D" parent="."]
 position = Vector2(0, 1186)
+self_modulate = Color(1.15, 0.9, 0.72, 1)
 scale = Vector2(1.36, 1.73)
 texture = ExtResource("1_yydeg")
 
@@ -56,7 +60,7 @@ offset_left = -226.0
 offset_top = -610.0
 offset_right = 226.0
 offset_bottom = -290.0
-color = Color(0.83, 0.9, 0.96, 1)
+color = Color(0.72, 0.66, 0.82, 1)
 
 [node name="Zocalo" type="ColorRect" parent="."]
 offset_left = -226.0
@@ -64,6 +68,18 @@ offset_top = -298.0
 offset_right = 226.0
 offset_bottom = -286.0
 color = Color(0, 0, 0, 1)
+
+[node name="Cuadro1" type="Sprite2D" parent="."]
+position = Vector2(-166, -470)
+rotation = -0.09
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d_cuadro")
+
+[node name="Cuadro2" type="Sprite2D" parent="."]
+position = Vector2(166, -455)
+rotation = 0.14
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d_cuadro")
 
 [node name="Puerta" parent="." instance=ExtResource("7_puerta")]
 position = Vector2(0, -455)
@@ -120,3 +136,8 @@ position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
 [node name="MenuPausa" parent="." instance=ExtResource("5_25egh")]
+
+[node name="Polvo" parent="." instance=ExtResource("d_polvo")]
+position = Vector2(0, 600)
+amount = 60
+emission_rect_extents = Vector2(220, 1150)

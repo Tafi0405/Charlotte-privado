@@ -22,6 +22,23 @@
 [ext_resource type="Script" path="res://recogible.gd" id="92_rec"]
 [ext_resource type="Texture2D" path="res://Assets/Habitacion2/HojaRota.svg" id="93_hoja"]
 [ext_resource type="PackedScene" path="res://ambiente.tscn" id="94_amb"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/alfombra_adolescencia.svg" id="d_alfombra_adolescencia"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/mochila.svg" id="d_mochila"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/libros_piso.svg" id="d_libros_piso"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/ventana_tarde.svg" id="d_ventana_tarde"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/estante.svg" id="d_estante"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/luces.svg" id="d_luces"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/cuadro_familia.svg" id="d_cuadro_familia"]
+[ext_resource type="Shader" path="res://pared.gdshader" id="d_pared"]
+[ext_resource type="PackedScene" path="res://luz.tscn" id="d_luz"]
+[ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
+
+[sub_resource type="ShaderMaterial" id="mat_pared"]
+shader = ExtResource("d_pared")
+shader_parameter/color_a = Color(0.576, 0.651, 0.812, 1)
+shader_parameter/color_b = Color(0.525, 0.604, 0.776, 1)
+shader_parameter/dibujo = 1
+shader_parameter/tamanio = 110.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3w3t2"]
 radius = 76.27124
@@ -48,10 +65,49 @@ size = Vector2(232.2148, 28.187958)
 position = Vector2(591, 761)
 scale = Vector2(0.59, 0.59)
 texture = ExtResource("1_pkc0p")
+self_modulate = Color(1.02, 0.82, 0.68, 1)
+
+[node name="Alfombra" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(15.3, 49.2)
+scale = Vector2(1.695, 1.695)
+texture = ExtResource("d_alfombra_adolescencia")
+
+[node name="Mochila" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(-86.4, 515.3)
+rotation = 0.25
+scale = Vector2(1.441, 1.441)
+texture = ExtResource("d_mochila")
+
+[node name="LibrosPiso" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(761.0, -137.3)
+scale = Vector2(1.356, 1.356)
+texture = ExtResource("d_libros_piso")
 
 [node name="ParedH2" type="Sprite2D" parent="PisoHabitacion1" unique_id=2068257069]
 position = Vector2(-12, -904)
 texture = ExtResource("2_qnwgq")
+material = SubResource("mat_pared")
+
+[node name="Ventana" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(-679.7, -1072.9)
+scale = Vector2(1.610, 1.610)
+texture = ExtResource("d_ventana_tarde")
+
+[node name="Estante" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(-315.3, -967.8)
+scale = Vector2(1.220, 1.220)
+texture = ExtResource("d_estante")
+
+[node name="Luces" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(-450.8, -1133.9)
+scale = Vector2(1.186, 1.186)
+texture = ExtResource("d_luces")
+
+[node name="Cuadro" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(244.1, -1001.7)
+rotation = 0.12
+scale = Vector2(1.017, 1.017)
+texture = ExtResource("d_cuadro_familia")
 
 [node name="BordeHabitacion" type="Sprite2D" parent="PisoHabitacion1" unique_id=1660089633]
 position = Vector2(-1, -286)
@@ -193,3 +249,20 @@ puerta = NodePath("../Area2D")
 
 [node name="Ambiente" parent="." instance=ExtResource("94_amb")]
 encierro = 0.4
+
+[node name="Luz1" parent="." instance=ExtResource("d_luz")]
+position = Vector2(330, 90)
+color = Color(1, 0.8, 0.5, 0.3)
+radio = 210
+titileo = 0.1
+rapidez = 2.0
+
+[node name="Luz2" parent="." instance=ExtResource("d_luz")]
+position = Vector2(370, 560)
+color = Color(1, 0.62, 0.35, 0.22)
+radio = 330
+titileo = 0.0
+rapidez = 1.0
+
+[node name="Polvo" parent="." instance=ExtResource("d_polvo")]
+position = Vector2(587, 620)

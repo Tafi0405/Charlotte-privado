@@ -21,6 +21,7 @@ var objeto_equilibrio = null
 var paginas_en_mano: Array = []
 
 var _mirando: String = "Down"
+var _aire: float = 0.0
 var _muerta: bool = false
 var _guiada: bool = false # La está moviendo una escena, no el jugador
 
@@ -141,6 +142,8 @@ func _physics_process(delta: float) -> void:
 	var rapidez := global_position.distance_to(antes) / delta
 
 	_animar(direccion, rapidez)
+	_respirar(delta)
+	$Polvareda.emitting = corriendo and rapidez > walk_speed
 	z_index = _capa(global_position.y + PIES)
 
 
@@ -203,6 +206,15 @@ func mirar(hacia: String) -> void:
 func _pisar() -> void:
 	if animated_sprite.frame % 2 == 0 and animated_sprite.animation in ["Left", "Right", "Up", "Down"]:
 		Sonido.tocar("paso%d" % (1 + animated_sprite.frame / 2 % 2), randf_range(0.92, 1.08))
+
+
+## Sube y baja apenas cuando está quieta, sin despegar los pies del piso.
+func _respirar(delta: float) -> void:
+	_aire += delta
+	var quieta := animated_sprite.animation.begins_with("Idle")
+	var estiro := 1.0 + (sin(_aire * 2.6) * 0.012 if quieta else 0.0)
+	animated_sprite.scale.y = 0.5 * estiro
+	animated_sprite.position.y = PIES - 127.0 * estiro
 
 
 func _mira_hacia(direccion: Vector2) -> bool:

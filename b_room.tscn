@@ -19,6 +19,23 @@
 [ext_resource type="PackedScene" uid="uid://cl4n87i4gb5k3" path="res://area_diario_1.tscn" id="17_r7et2"]
 [ext_resource type="PackedScene" path="res://puzzle.tscn" id="91_puzzle"]
 [ext_resource type="PackedScene" path="res://ambiente.tscn" id="94_amb"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/alfombra_infancia.svg" id="d_alfombra_infancia"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/cubos.svg" id="d_cubos"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/pelota.svg" id="d_pelota"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/ventana_dia.svg" id="d_ventana_dia"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/reloj.svg" id="d_reloj"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/guirnalda.svg" id="d_guirnalda"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/cuadro_familia.svg" id="d_cuadro_familia"]
+[ext_resource type="Shader" path="res://pared.gdshader" id="d_pared"]
+[ext_resource type="PackedScene" path="res://luz.tscn" id="d_luz"]
+[ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
+
+[sub_resource type="ShaderMaterial" id="mat_pared"]
+shader = ExtResource("d_pared")
+shader_parameter/color_a = Color(0.749, 0.910, 0.984, 1)
+shader_parameter/color_b = Color(1.000, 1.000, 1.000, 1)
+shader_parameter/dibujo = 0
+shader_parameter/tamanio = 95.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1mai"]
 size = Vector2(540.678, 344.0677)
@@ -38,6 +55,22 @@ size = Vector2(179, 31)
 position = Vector2(587, 766.9999)
 scale = Vector2(0.59, 0.59)
 texture = ExtResource("1_dyo1i")
+self_modulate = Color(1.28, 0.98, 0.7, 1)
+
+[node name="Alfombra" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(5.1, 55.9)
+scale = Vector2(1.780, 1.780)
+texture = ExtResource("d_alfombra_infancia")
+
+[node name="Cubos" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(759.3, 496.6)
+scale = Vector2(1.441, 1.441)
+texture = ExtResource("d_cubos")
+
+[node name="Pelota" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(293.2, 530.5)
+scale = Vector2(1.271, 1.271)
+texture = ExtResource("d_pelota")
 
 [node name="AreaDibujo2" parent="PisoHabitacion1" unique_id=1333927720 instance=ExtResource("2_nd6i1")]
 position = Vector2(-1093.2203, -776.27106)
@@ -56,6 +89,34 @@ position = Vector2(131, -859)
 [node name="ParedHabitacion1" type="Sprite2D" parent="PisoHabitacion1" unique_id=1697212375]
 position = Vector2(-4, -904)
 texture = ExtResource("3_0nbvq")
+material = SubResource("mat_pared")
+
+[node name="Ventana" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(-672.9, -1083.1)
+scale = Vector2(1.610, 1.610)
+texture = ExtResource("d_ventana_dia")
+
+[node name="Reloj" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(259.3, -1079.7)
+scale = Vector2(1.356, 1.356)
+texture = ExtResource("d_reloj")
+
+[node name="Guirnalda" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(-452.5, -1147.5)
+scale = Vector2(1.186, 1.186)
+texture = ExtResource("d_guirnalda")
+
+[node name="Cuadro" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(-316.9, -1045.8)
+rotation = -0.04
+scale = Vector2(1.271, 1.271)
+texture = ExtResource("d_cuadro_familia")
+
+[node name="Cuadrito" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(259.3, -876.3)
+rotation = 0.05
+scale = Vector2(1.017, 1.017)
+texture = ExtResource("d_cuadro_familia")
 
 [node name="CajaDeJuguetes" type="Sprite2D" parent="PisoHabitacion1" unique_id=1606732819]
 position = Vector2(-578, 410)
@@ -142,3 +203,20 @@ puerta = NodePath("../Area2D")
 
 [node name="Ambiente" parent="." instance=ExtResource("94_amb")]
 encierro = 0.12
+
+[node name="Luz1" parent="." instance=ExtResource("d_luz")]
+position = Vector2(400, 305)
+color = Color(1, 0.82, 0.45, 0.5)
+radio = 230
+titileo = 0.06
+rapidez = 2.0
+
+[node name="Luz2" parent="." instance=ExtResource("d_luz")]
+position = Vector2(370, 560)
+color = Color(1, 0.93, 0.65, 0.22)
+radio = 330
+titileo = 0.0
+rapidez = 1.0
+
+[node name="Polvo" parent="." instance=ExtResource("d_polvo")]
+position = Vector2(587, 620)

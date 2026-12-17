@@ -2,6 +2,22 @@
 
 [ext_resource type="Script" uid="uid://2kepn7h5jun3" path="res://menu_principal.gd" id="1_52w07"]
 [ext_resource type="Texture2D" uid="uid://d27n2ayacd8ap" path="res://charlotte logo.png" id="2_wdymf"]
+[ext_resource type="Texture2D" path="res://Assets/Charlotte_vestida.png" id="m_ch"]
+[ext_resource type="Texture2D" path="res://Assets/Sebastien_provisorio.png" id="m_seb"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/luces.svg" id="m_luces"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/alfombra_infancia.svg" id="m_alf"]
+[ext_resource type="PackedScene" path="res://polvo.tscn" id="m_polvo"]
+
+[sub_resource type="CanvasItemMaterial" id="m_logo"]
+blend_mode = 3
+
+[sub_resource type="AtlasTexture" id="m_ch1"]
+atlas = ExtResource("m_ch")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="m_seb1"]
+atlas = ExtResource("m_seb")
+region = Rect2(0, 0, 512, 512)
 
 [sub_resource type="Gradient" id="Gradient_wdymf"]
 colors = PackedColorArray(1, 0.6431373, 1, 1, 1, 1, 1, 0)
@@ -32,6 +48,7 @@ script = ExtResource("1_52w07")
 layout_mode = 0
 offset_right = 864.0
 offset_bottom = 486.0
+color = Color(1, 0.94, 0.95, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1990945784]
 layout_mode = 1
@@ -49,6 +66,7 @@ grow_vertical = 2
 theme_override_constants/separation = 14
 
 [node name="Sprite2D" type="Sprite2D" parent="ColorRect/VBoxContainer" unique_id=296553275]
+material = SubResource("m_logo")
 position = Vector2(355, 31.5)
 texture = ExtResource("2_wdymf")
 
@@ -101,6 +119,41 @@ offset_top = 422.0
 offset_right = 864.0
 offset_bottom = 486.0
 texture = SubResource("GradientTexture2D_nnrgo")
+
+[node name="Luces1" type="Sprite2D" parent="ColorRect"]
+position = Vector2(150, 26)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("m_luces")
+
+[node name="Luces2" type="Sprite2D" parent="ColorRect"]
+position = Vector2(716, 26)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("m_luces")
+
+[node name="Alf1" type="Sprite2D" parent="ColorRect"]
+position = Vector2(150, 432)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("m_alf")
+
+[node name="Alf1Personaje" type="Sprite2D" parent="ColorRect"]
+position = Vector2(150, 290)
+scale = Vector2(0.56, 0.56)
+texture = SubResource("m_ch1")
+
+[node name="Alf2" type="Sprite2D" parent="ColorRect"]
+position = Vector2(714, 432)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("m_alf")
+
+[node name="Alf2Personaje" type="Sprite2D" parent="ColorRect"]
+position = Vector2(714, 290)
+scale = Vector2(0.56, 0.56)
+texture = SubResource("m_seb1")
+
+[node name="Polvo" parent="ColorRect" instance=ExtResource("m_polvo")]
+modulate = Color(1, 0.6, 0.75, 1)
+position = Vector2(432, 243)
+emission_rect_extents = Vector2(430, 240)
 
 [connection signal="pressed" from="ColorRect/VBoxContainer/Bjugar" to="." method="_on_bjugar_pressed"]
 [connection signal="pressed" from="ColorRect/VBoxContainer/BConfigurar" to="." method="_on_b_configurar_pressed"]

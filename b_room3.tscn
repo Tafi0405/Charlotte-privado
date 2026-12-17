@@ -36,6 +36,19 @@
 [ext_resource type="PackedScene" path="res://puzzle.tscn" id="91_puzzle"]
 [ext_resource type="Script" path="res://recogible.gd" id="92_rec"]
 [ext_resource type="PackedScene" path="res://ambiente.tscn" id="94_amb"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/alfombra_actual.svg" id="d_alfombra_actual"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/libros_piso.svg" id="d_libros_piso"]
+[ext_resource type="Texture2D" path="res://Assets/Decoracion/luces.svg" id="d_luces"]
+[ext_resource type="Shader" path="res://pared.gdshader" id="d_pared"]
+[ext_resource type="PackedScene" path="res://luz.tscn" id="d_luz"]
+[ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
+
+[sub_resource type="ShaderMaterial" id="mat_pared"]
+shader = ExtResource("d_pared")
+shader_parameter/color_a = Color(0.435, 0.482, 0.651, 1)
+shader_parameter/color_b = Color(0.494, 0.541, 0.706, 1)
+shader_parameter/dibujo = 2
+shader_parameter/tamanio = 120.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wu8wq"]
 size = Vector2(327.11865, 764.40674)
@@ -65,6 +78,18 @@ size = Vector2(177, 20)
 position = Vector2(587, 750)
 scale = Vector2(0.59, 0.59)
 texture = ExtResource("1_464l0")
+self_modulate = Color(0.86, 0.74, 0.72, 1)
+
+[node name="Alfombra" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(5.1, 84.7)
+scale = Vector2(1.695, 1.695)
+texture = ExtResource("d_alfombra_actual")
+
+[node name="LibrosPiso" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(-113.6, 542.4)
+rotation = -0.1
+scale = Vector2(1.271, 1.271)
+texture = ExtResource("d_libros_piso")
 
 [node name="AreaDiario3" parent="PisoHabitacion1" unique_id=390869361 instance=ExtResource("2_pm0kf")]
 position = Vector2(-391.52545, -584.74585)
@@ -73,6 +98,7 @@ scale = Vector2(1.6949153, 1.6949153)
 [node name="ParedHabitacionH3" type="Sprite2D" parent="PisoHabitacion1" unique_id=1619199378]
 position = Vector2(-3, -893)
 texture = ExtResource("2_sf736")
+material = SubResource("mat_pared")
 
 [node name="PosterChilipeppersH3" type="Sprite2D" parent="PisoHabitacion1/ParedHabitacionH3" unique_id=1165841900]
 position = Vector2(342, -168)
@@ -101,6 +127,11 @@ texture = ExtResource("8_y5ypl")
 [node name="PosterAsukaH3" type="Sprite2D" parent="PisoHabitacion1/ParedHabitacionH3" unique_id=473957929]
 position = Vector2(-298, -94)
 texture = ExtResource("9_n24t7")
+
+[node name="Luces" type="Sprite2D" parent="PisoHabitacion1"]
+position = Vector2(471.2, -1139.0)
+scale = Vector2(1.051, 1.051)
+texture = ExtResource("d_luces")
 
 [node name="BordeHabitacion" type="Sprite2D" parent="PisoHabitacion1" unique_id=1420401315]
 position = Vector2(3, -273)
@@ -268,3 +299,13 @@ puerta = NodePath("../Area2D")
 
 [node name="Ambiente" parent="." instance=ExtResource("94_amb")]
 encierro = 0.6
+
+[node name="Luz1" parent="." instance=ExtResource("d_luz")]
+position = Vector2(275, 1010)
+color = Color(0.45, 0.75, 1, 0.5)
+radio = 300
+titileo = 0.22
+rapidez = 7.0
+
+[node name="Polvo" parent="." instance=ExtResource("d_polvo")]
+position = Vector2(587, 620)

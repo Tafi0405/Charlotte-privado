@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://luz.gd" id="1"]
+
+[sub_resource type="CanvasItemMaterial" id="suma"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="g"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.32, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="t"]
+gradient = SubResource("g")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Luz" type="Sprite2D"]
+z_index = 3900
+z_as_relative = false
+material = SubResource("suma")
+texture = SubResource("t")
+script = ExtResource("1")
