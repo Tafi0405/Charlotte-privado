@@ -7,27 +7,27 @@
 
 [sub_resource type="AtlasTexture" id="f0"]
 atlas = ExtResource("2")
-region = Rect2(0, 0, 512, 512)
+region = Rect2(0, 0, 320, 512)
 
 [sub_resource type="AtlasTexture" id="f1"]
 atlas = ExtResource("2")
-region = Rect2(512, 0, 512, 512)
+region = Rect2(320, 0, 320, 512)
 
 [sub_resource type="AtlasTexture" id="f4"]
 atlas = ExtResource("2")
-region = Rect2(0, 512, 512, 512)
+region = Rect2(0, 512, 320, 512)
 
 [sub_resource type="AtlasTexture" id="f5"]
 atlas = ExtResource("2")
-region = Rect2(512, 512, 512, 512)
+region = Rect2(320, 512, 320, 512)
 
 [sub_resource type="AtlasTexture" id="p0"]
 atlas = ExtResource("2")
-region = Rect2(0, 1024, 512, 512)
+region = Rect2(640, 0, 320, 512)
 
 [sub_resource type="AtlasTexture" id="p1"]
 atlas = ExtResource("2")
-region = Rect2(512, 1024, 512, 512)
+region = Rect2(640, 512, 320, 512)
 
 [sub_resource type="AtlasTexture" id="c00"]
 atlas = ExtResource("3")

@@ -5,6 +5,9 @@ const DISTANCIA_INTERACCION := 150.0
 const PIES := 55.0
 ## Para que nada quede dibujado debajo del piso.
 const CAPA_BASE := 1000
+## Tamaño del dibujo y ritmo de los pasos al caminar.
+const ESCALA := 0.6667
+const RITMO := 1.6
 
 @export_group("Movimiento")
 @export var walk_speed: float = 430.0
@@ -30,6 +33,7 @@ var _cercanos: Array = []
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var aviso: Label = $Aviso
+@onready var _polvareda: CPUParticles2D = $Polvareda
 
 
 func _enter_tree() -> void:
@@ -113,6 +117,7 @@ func _ubicar_al_entrar() -> void:
 func teletransportar(destino: Vector2) -> void:
 	global_position = destino
 	velocity = Vector2.ZERO
+	reset_physics_interpolation() # Que no se vea deslizar hasta ahí
 
 	# Que la cámara salte con ella en vez de cruzar todo el mapa
 	var camara := get_viewport().get_camera_2d()
@@ -144,7 +149,7 @@ func _physics_process(delta: float) -> void:
 
 	_animar(direccion, rapidez)
 	_respirar(delta)
-	$Polvareda.emitting = corriendo and rapidez > walk_speed
+	_polvareda.emitting = corriendo and rapidez > walk_speed
 	z_index = _capa(global_position.y + PIES)
 
 
@@ -164,7 +169,7 @@ func _animar(direccion: Vector2, rapidez: float) -> void:
 		_mirando = "Right" if direccion.x > 0.0 else "Left"
 
 	# Los pasos acompañan a la velocidad real
-	animated_sprite.speed_scale = clampf(rapidez / walk_speed, 0.4, 2.0) * 1.8
+	animated_sprite.speed_scale = clampf(rapidez / walk_speed, 0.4, 2.0) * RITMO
 	animated_sprite.play(_mirando)
 
 
@@ -180,10 +185,10 @@ func caminar_hasta(destino: Vector2, rapidez: float = 300.0) -> void:
 		_mirando = "Right" if camino.x > 0.0 else "Left"
 	else:
 		_mirando = "Down" if camino.y > 0.0 else "Up"
-	animated_sprite.speed_scale = 1.8 * rapidez / walk_speed
+	animated_sprite.speed_scale = RITMO * rapidez / walk_speed
 	animated_sprite.play(_mirando)
 
-	var tween := create_tween()
+	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(self, "global_position", destino, maxf(camino.length() / rapidez, 0.05))
 	await tween.finished
 	animated_sprite.play("Idle" + _mirando)
@@ -205,8 +210,10 @@ func mirar(hacia: String) -> void:
 
 
 func _pisar() -> void:
-	if animated_sprite.frame % 2 == 0 and animated_sprite.animation in ["Left", "Right", "Up", "Down"]:
-		Sonido.tocar("paso%d" % (1 + animated_sprite.frame / 2 % 2), randf_range(0.92, 1.08))
+	# Los pies apoyan en los cuadros 2 y 6
+	var cuadro := animated_sprite.frame
+	if cuadro in [2, 6] and not animated_sprite.animation.begins_with("Idle"):
+		Sonido.tocar("paso1" if cuadro == 2 else "paso2", randf_range(0.92, 1.08))
 
 
 ## Sube y baja apenas cuando está quieta, sin despegar los pies del piso.
@@ -214,7 +221,7 @@ func _respirar(delta: float) -> void:
 	_aire += delta
 	var quieta := animated_sprite.animation.begins_with("Idle")
 	var estiro := 1.0 + (sin(_aire * 2.6) * 0.012 if quieta else 0.0)
-	animated_sprite.scale.y = 0.5 * estiro
+	animated_sprite.scale.y = ESCALA * estiro
 	animated_sprite.position.y = PIES - 127.0 * estiro
 
 
@@ -275,6 +282,7 @@ func bloquear(valor: bool) -> void:
 
 
 func _actualizar_aviso() -> void:
+	var estaba := aviso.visible
 	aviso.visible = not bloqueado and not _cercanos.is_empty()
 	if not aviso.visible:
 		return
@@ -285,6 +293,9 @@ func _actualizar_aviso() -> void:
 	var escala := 1.0 / get_viewport().get_canvas_transform().get_scale().x
 	aviso.reset_size()
 	aviso.scale = Vector2.ONE * escala
+	if not estaba:
+		aviso.modulate.a = 0.0
+		create_tween().tween_property(aviso, "modulate:a", 1.0, 0.15)
 	aviso.position = Vector2(-aviso.size.x * 0.5, -aviso.size.y) * escala + Vector2(0, -205)
 
 

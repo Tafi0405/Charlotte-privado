@@ -31,9 +31,20 @@ func bloquear(valor: bool) -> void:
 	create_tween().tween_property(self, "modulate", Color(0.45, 0.4, 0.5) if valor else Color.WHITE, 0.4)
 
 
+## La puerta se sacude apenas cuando está cerrada.
+func _temblar() -> void:
+	var dibujo := get_node_or_null("Sprite2D") as Sprite2D
+	if dibujo == null:
+		return
+	var tween := create_tween()
+	for corrimiento in [5.0, -5.0, 3.0, -3.0, 0.0]:
+		tween.tween_property(dibujo, "position:x", corrimiento, 0.045)
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and bloqueada:
 		Sonido.tocar("puerta_cerrada")
+		_temblar()
 		get_tree().call_group("puzzle", "avisar_puerta_cerrada")
 	elif body.is_in_group("player") and not Transicion.en_curso:
 		Sonido.tocar("puerta_abre")

@@ -44,7 +44,7 @@ func _ready() -> void:
 func _poner_silueta(boton: Control, nivel: Dictionary) -> void:
 	var recorte := AtlasTexture.new()
 	recorte.atlas = load(nivel["retrato"])
-	recorte.region = Rect2(150, 180, 212, 332)
+	recorte.region = Rect2(54, 180, 212, 332)
 	var silueta := TextureRect.new()
 	silueta.texture = recorte
 	silueta.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

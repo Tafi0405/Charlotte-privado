@@ -132,6 +132,7 @@ position = Vector2(0, -60)
 zoom = Vector2(0.62, 0.62)
 limit_top = -620
 limit_bottom = 1735
+process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 

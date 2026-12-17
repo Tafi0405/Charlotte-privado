@@ -155,11 +155,11 @@ func _salir_juntos(jugador: Node, resultado: String) -> void:
 func _caminar(destino: Vector2, rapidez: float) -> void:
 	dibujo.speed_scale = rapidez / 260.0
 	dibujo.play("Caminar" + _cara)
-	var tween := create_tween()
+	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(self, "global_position", destino, global_position.distance_to(destino) / rapidez)
 
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if dibujo.animation.begins_with("Caminar"):
 		z_index = 1000 + int(global_position.y + 55)
 

@@ -141,6 +141,7 @@ texture = ExtResource("9_n24t7")
 [node name="BordeHabitacion" type="Sprite2D" parent="PisoHabitacion1" unique_id=1420401315]
 position = Vector2(3, -273)
 texture = ExtResource("3_6r20l")
+scale = Vector2(1.66667, 1.66667)
 
 [node name="ArmarioH3" type="Sprite2D" parent="PisoHabitacion1" unique_id=699401388]
 position = Vector2(741, -531)
@@ -282,6 +283,7 @@ position = Vector2(594, 982)
 polygon = PackedVector2Array(-5, -5, -124, -5, -126, 1190, 505, 1178, 1184, 1176, 1182, 1, 690, 1, 685, 391, 1133, 393, 1131, 1129, 51, 1129, 42, 395, 505, 381, 500, -5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1591043354]
+process_callback = 0
 position = Vector2(602, 590)
 zoom = Vector2(0.41, 0.41)
 

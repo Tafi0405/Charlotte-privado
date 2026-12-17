@@ -594,6 +594,7 @@ tile_set = SubResource("TileSet_7wqc6")
 position = Vector2(671, 690)
 
 [node name="Camera2D" type="Camera2D" parent="Charlotte" unique_id=562136173]
+process_callback = 0
 zoom = Vector2(0.4, 0.4)
 
 [node name="Area2D" type="Area2D" parent="Charlotte" unique_id=767795267]

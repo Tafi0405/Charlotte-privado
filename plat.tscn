@@ -10,6 +10,7 @@
 position = Vector2(432, 251)
 
 [node name="Camera2D" type="Camera2D" parent="Charlotte2D" unique_id=902596568]
+process_callback = 0
 position = Vector2(0.99993896, -11)
 rotation = 3.1415927
 scale = Vector2(2760.3936, 86.79554)

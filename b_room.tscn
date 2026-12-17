@@ -29,6 +29,7 @@
 [ext_resource type="Shader" path="res://pared.gdshader" id="d_pared"]
 [ext_resource type="PackedScene" path="res://luz.tscn" id="d_luz"]
 [ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
+[ext_resource type="Script" path="res://mecer.gd" id="96_mecer"]
 
 [sub_resource type="RectangleShape2D" id="solido_Pelota"]
 size = Vector2(60, 34)
@@ -103,6 +104,7 @@ scale = Vector2(1.6949, 1.6949)
 [node name="BordeHabitacion" type="Sprite2D" parent="PisoHabitacion1" unique_id=198534843]
 position = Vector2(-3, -293)
 texture = ExtResource("2_eo3v1")
+scale = Vector2(1.66667, 1.66667)
 
 [node name="AreaDibujo3" parent="PisoHabitacion1" unique_id=1651366881 instance=ExtResource("13_rpkj0")]
 position = Vector2(489.8, -649.2)
@@ -128,6 +130,7 @@ texture = ExtResource("d_reloj")
 position = Vector2(-333.9, -1150.8)
 scale = Vector2(0.695, 0.695)
 texture = ExtResource("d_guirnalda")
+script = ExtResource("96_mecer")
 
 [node name="Cuadro" type="Sprite2D" parent="PisoHabitacion1"]
 position = Vector2(-330.5, -1011.9)
@@ -187,6 +190,7 @@ next_scene_path = "res://b_room2.tscn"
 position = Vector2(588, 869)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2031939955]
+process_callback = 0
 position = Vector2(580, 595)
 zoom = Vector2(0.41, 0.41)
 

@@ -35,6 +35,7 @@
 [ext_resource type="Shader" path="res://pared.gdshader" id="d_pared"]
 [ext_resource type="PackedScene" path="res://luz.tscn" id="d_luz"]
 [ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
+[ext_resource type="Script" path="res://mecer.gd" id="96_mecer"]
 
 [sub_resource type="RectangleShape2D" id="solido_LibrosPiso"]
 size = Vector2(116, 40)
@@ -93,6 +94,7 @@ shape = SubResource("solido_LibrosPiso")
 [node name="BordeHabitacionH4" type="Sprite2D" parent="PisoHabitacion1"]
 position = Vector2(-7, -296)
 texture = ExtResource("2_prbda")
+scale = Vector2(1.66667, 1.66667)
 
 [node name="ParedHabitacionH4" type="Sprite2D" parent="PisoHabitacion1"]
 position = Vector2(-5, -293)
@@ -131,6 +133,7 @@ texture = ExtResource("10_0tnqx")
 position = Vector2(39.0, -1094.9)
 scale = Vector2(0.814, 0.814)
 texture = ExtResource("d_luces")
+script = ExtResource("96_mecer")
 
 [node name="ArmarioH3" type="Sprite2D" parent="PisoHabitacion1"]
 position = Vector2(741, -531)
@@ -245,6 +248,7 @@ position = Vector2(585, 545)
 position = Vector2(579, 1018)
 
 [node name="Camera2D" type="Camera2D" parent="."]
+process_callback = 0
 position = Vector2(575, 582)
 zoom = Vector2(0.41, 0.41)
 

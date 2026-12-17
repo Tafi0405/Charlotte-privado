@@ -34,6 +34,13 @@ func interactuar(jugador: Node) -> void:
 	_jugador.bloquear(true)
 	Sonido.tocar("papel")
 	dibujo_grande.visible = true
+	# Se abre suave, acercándose
+	dibujo_grande.pivot_offset = dibujo_grande.size * 0.5
+	dibujo_grande.modulate.a = 0.0
+	dibujo_grande.scale = Vector2.ONE * 0.94
+	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(dibujo_grande, "modulate:a", 1.0, 0.2)
+	tween.tween_property(dibujo_grande, "scale", Vector2.ONE, 0.25)
 	set_process_input(true)
 	if es_pieza:
 		PlayerData.encontrar(PlayerData.id_pieza(self))
