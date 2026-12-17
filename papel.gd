@@ -14,6 +14,7 @@ var _jugador: Node = null
 func _ready() -> void:
 	dibujo_grande.visible = false
 	set_process_input(false)
+	_poner_sombra()
 
 	# Ocupar toda la pantalla, sin deformar la hoja
 	dibujo_grande.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 12)
@@ -55,3 +56,12 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		body.alejarse(self)
+
+
+func _poner_sombra() -> void:
+	var sombra := Sprite2D.new()
+	sombra.texture = $Sprite2D.texture
+	sombra.modulate = Color(0, 0, 0, 0.35)
+	sombra.show_behind_parent = true
+	sombra.position = Vector2(5, 6) / $Sprite2D.scale
+	$Sprite2D.add_child(sombra)

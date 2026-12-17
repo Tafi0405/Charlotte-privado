@@ -36,6 +36,9 @@
 [ext_resource type="PackedScene" path="res://luz.tscn" id="d_luz"]
 [ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
 
+[sub_resource type="RectangleShape2D" id="solido_LibrosPiso"]
+size = Vector2(116, 40)
+
 [sub_resource type="ShaderMaterial" id="mat_pared"]
 shader = ExtResource("d_pared")
 shader_parameter/color_a = Color(0.435, 0.482, 0.651, 1)
@@ -71,15 +74,21 @@ texture = ExtResource("1_pv558")
 self_modulate = Color(0.86, 0.74, 0.72, 1)
 
 [node name="Alfombra" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(5.1, 84.7)
-scale = Vector2(1.695, 1.695)
+position = Vector2(-147.5, -8.5)
+scale = Vector2(0.881, 0.881)
 texture = ExtResource("d_alfombra_actual")
 
 [node name="LibrosPiso" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(-113.6, 542.4)
-rotation = -0.1
-scale = Vector2(1.271, 1.271)
+position = Vector2(-788.1, -25.4)
+rotation = -0.06
+scale = Vector2(1.220, 1.220)
 texture = ExtResource("d_libros_piso")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="PisoHabitacion1/LibrosPiso"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PisoHabitacion1/LibrosPiso/StaticBody2D"]
+position = Vector2(0, 18)
+shape = SubResource("solido_LibrosPiso")
 
 [node name="BordeHabitacionH4" type="Sprite2D" parent="PisoHabitacion1"]
 position = Vector2(-7, -296)
@@ -119,8 +128,8 @@ position = Vector2(-296.00006, -694)
 texture = ExtResource("10_0tnqx")
 
 [node name="Luces" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(52.5, -1108.5)
-scale = Vector2(0.983, 0.983)
+position = Vector2(39.0, -1094.9)
+scale = Vector2(0.814, 0.814)
 texture = ExtResource("d_luces")
 
 [node name="ArmarioH3" type="Sprite2D" parent="PisoHabitacion1"]

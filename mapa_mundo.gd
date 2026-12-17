@@ -53,7 +53,7 @@ func _poner_silueta(boton: Control, nivel: Dictionary) -> void:
 	silueta.position = Vector2(-32, 1)
 	silueta.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	match PlayerData.ninos.get(nivel["nino"], ""):
-		"escuchado": silueta.modulate = Color.WHITE
+		"escuchado": recorte.region.position.y += 512.0
 		"apurado": silueta.modulate = Color(0.4, 0.4, 0.5)
 		_: silueta.modulate = Color(0.08, 0.03, 0.1)
 	boton.add_child(silueta)

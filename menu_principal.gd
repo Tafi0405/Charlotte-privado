@@ -20,30 +20,30 @@ func _ready() -> void:
 # ANIMACIONES
 # ==========================================
 
-## Cae el título y después los botones, uno por uno, con rebote.
+## Todo aparece de a poco, subiendo apenas hasta su lugar.
 func _animar_entrada() -> void:
 	var logo: Sprite2D = $ColorRect/VBoxContainer/Sprite2D
-	var lugar := logo.position
-	logo.position.y -= 260.0
-	create_tween().tween_property(logo, "position", lugar, 0.8) \
-		.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT).set_delay(0.15)
+	_aparecer(logo, "position", logo.position, 0.1)
 
-	var espera := 0.45
-	# Primero el de abajo, así se van apilando sin cruzarse
-	var botones := $ColorRect/VBoxContainer.get_children()
-	botones.reverse()
-	for boton in botones:
+	var espera := 0.3
+	for boton in $ColorRect/VBoxContainer.get_children():
 		if not boton is Button or not boton.visible:
 			continue
 		# Mueve solo el dibujo: el contenedor sigue acomodando los botones
 		boton.offset_transform_enabled = true
 		boton.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
-		boton.offset_transform_position = Vector2(0, -620)
-		create_tween().tween_property(boton, "offset_transform_position", Vector2.ZERO, 0.85) \
-			.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT).set_delay(espera)
-		espera += 0.14
-		boton.mouse_entered.connect(_agrandar.bind(boton, 1.06))
+		_aparecer(boton, "offset_transform_position", Vector2.ZERO, espera)
+		espera += 0.09
+		boton.mouse_entered.connect(_agrandar.bind(boton, 1.03))
 		boton.mouse_exited.connect(_agrandar.bind(boton, 1.0))
+
+
+func _aparecer(nodo: CanvasItem, propiedad: String, lugar: Vector2, espera: float) -> void:
+	nodo.set(propiedad, lugar + Vector2(0, 18))
+	nodo.modulate.a = 0.0
+	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(nodo, propiedad, lugar, 0.6).set_delay(espera)
+	tween.tween_property(nodo, "modulate:a", 1.0, 0.45).set_delay(espera)
 
 
 func _agrandar(boton: Button, tamanio: float) -> void:

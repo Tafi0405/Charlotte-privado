@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://cm1td8c7enarp"]
 
 [ext_resource type="Script" path="res://diario_roto.gd" id="1_nkafb"]
-[ext_resource type="Texture2D" uid="uid://c5wcn187xmwt6" path="res://Assets/Habitacion3/Papel(para los dibujos en H1 y las notas de diario en H2).png" id="2_3j3bc"]
+[ext_resource type="Texture2D" uid="uid://pqwv1k1pt2i7" path="res://Assets/Habitacion2/HojaDiario2_H2.drawio.png" id="2_3j3bc"]
 [ext_resource type="Texture2D" uid="uid://djhtfdhcxnjf4" path="res://Assets/Habitacion3/HojaDiario_H2.png" id="3_kx5ik"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_otjec"]
-size = Vector2(248, 210)
+[sub_resource type="CircleShape2D" id="RectangleShape2D_otjec"]
+radius = 62
 
 [node name="AreaDiario2" type="Area2D" unique_id=1258561708]
 script = ExtResource("1_nkafb")
@@ -13,13 +13,11 @@ fragmentos = Array[String](["Me saqué un 8 en la prueba de mates. Mamá no dijo
 texto_aviso = "Ver el diario"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1253246783]
-position = Vector2(392, 222)
+position = Vector2(0, 0)
 shape = SubResource("RectangleShape2D_otjec")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=840685958]
-position = Vector2(372.00006, 520)
-rotation = 1.5707964
-scale = Vector2(0.5055, 0.4555)
+scale = Vector2(0.19, 0.19)
 texture = ExtResource("2_3j3bc")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=470224399]

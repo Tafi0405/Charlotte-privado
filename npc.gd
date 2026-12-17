@@ -13,6 +13,7 @@ const MAPA := "res://mapa_mundo.tscn"
 
 var _dialogo: Dictionary = {}
 var _caja: CanvasLayer
+var _cara := "" # "Bien" cuando lo escucharon
 
 @onready var dibujo: AnimatedSprite2D = $Dibujo
 
@@ -83,10 +84,15 @@ func _hacer(accion: String, jugador: Node) -> void:
 			# La habitación deja de encerrarlos
 			get_tree().call_group("ambiente", "aliviar")
 			await _esperar(0.7)
+		"levantar_vista":
+			# Alguien lo escucha: deja de mirar al piso
+			dibujo.play("SentadoAtento")
+			_cara = "Bien"
+			await _esperar(0.5)
 		"levantarse":
 			jugador.levantarse()
 			await _esperar(0.35)
-			dibujo.play("Parado")
+			dibujo.play("Parado" + _cara)
 			await _esperar(0.5)
 
 
@@ -109,13 +115,13 @@ func _salir_juntos(jugador: Node, resultado: String) -> void:
 
 func _caminar(destino: Vector2, rapidez: float) -> void:
 	dibujo.speed_scale = rapidez / 260.0
-	dibujo.play("Caminar")
+	dibujo.play("Caminar" + _cara)
 	var tween := create_tween()
 	tween.tween_property(self, "global_position", destino, global_position.distance_to(destino) / rapidez)
 
 
 func _process(_delta: float) -> void:
-	if dibujo.animation == "Caminar":
+	if dibujo.animation.begins_with("Caminar"):
 		z_index = 1000 + int(global_position.y + 55)
 
 

@@ -57,6 +57,9 @@
 						"texto": "Cargar con las expectativas de dos personas que nunca están satisfechas te aplastó... pero eso no te convierte en un fracaso."
 					},
 					{
+						"accion": "levantar_vista"
+					},
+					{
 						"quien": "SEBASTIEN",
 						"texto": "Toda mi vida sentí que si no era lo que ellos querían... no merecía ni respirar."
 					},

@@ -30,6 +30,12 @@
 [ext_resource type="PackedScene" path="res://luz.tscn" id="d_luz"]
 [ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
 
+[sub_resource type="RectangleShape2D" id="solido_Pelota"]
+size = Vector2(60, 34)
+
+[sub_resource type="RectangleShape2D" id="solido_Cubos"]
+size = Vector2(130, 50)
+
 [sub_resource type="ShaderMaterial" id="mat_pared"]
 shader = ExtResource("d_pared")
 shader_parameter/color_a = Color(0.749, 0.910, 0.984, 1)
@@ -58,8 +64,8 @@ texture = ExtResource("1_dyo1i")
 self_modulate = Color(1.28, 0.98, 0.7, 1)
 
 [node name="Alfombra" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(5.1, 55.9)
-scale = Vector2(1.780, 1.780)
+position = Vector2(-96.6, -88.1)
+scale = Vector2(1.220, 1.220)
 texture = ExtResource("d_alfombra_infancia")
 
 [node name="Cubos" type="Sprite2D" parent="PisoHabitacion1"]
@@ -67,24 +73,41 @@ position = Vector2(759.3, 496.6)
 scale = Vector2(1.441, 1.441)
 texture = ExtResource("d_cubos")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="PisoHabitacion1/Cubos"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PisoHabitacion1/Cubos/StaticBody2D"]
+position = Vector2(0, 34)
+shape = SubResource("solido_Cubos")
+
 [node name="Pelota" type="Sprite2D" parent="PisoHabitacion1"]
 position = Vector2(293.2, 530.5)
 scale = Vector2(1.271, 1.271)
 texture = ExtResource("d_pelota")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="PisoHabitacion1/Pelota"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PisoHabitacion1/Pelota/StaticBody2D"]
+position = Vector2(0, 24)
+shape = SubResource("solido_Pelota")
+
 [node name="AreaDibujo2" parent="PisoHabitacion1" unique_id=1333927720 instance=ExtResource("2_nd6i1")]
-position = Vector2(-1093.2203, -776.27106)
-scale = Vector2(1.6949153, 1.6949153)
+position = Vector2(-435.6, -286.4)
+rotation = 0.14
+scale = Vector2(1.6949, 1.6949)
 
 [node name="AreaDiario1" parent="PisoHabitacion1" unique_id=1601446465 instance=ExtResource("17_r7et2")]
-position = Vector2(-1181.3561, 125.42389)
+position = Vector2(-96.6, -88.1)
+rotation = -0.12
+scale = Vector2(1.6949, 1.6949)
 
 [node name="BordeHabitacion" type="Sprite2D" parent="PisoHabitacion1" unique_id=198534843]
 position = Vector2(-3, -293)
 texture = ExtResource("2_eo3v1")
 
 [node name="AreaDibujo3" parent="PisoHabitacion1" unique_id=1651366881 instance=ExtResource("13_rpkj0")]
-position = Vector2(131, -859)
+position = Vector2(489.8, -649.2)
+rotation = 0
+scale = Vector2(1.6949, 1.6949)
 
 [node name="ParedHabitacion1" type="Sprite2D" parent="PisoHabitacion1" unique_id=1697212375]
 position = Vector2(-4, -904)
@@ -92,30 +115,24 @@ texture = ExtResource("3_0nbvq")
 material = SubResource("mat_pared")
 
 [node name="Ventana" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(-672.9, -1083.1)
-scale = Vector2(1.610, 1.610)
+position = Vector2(-676.3, -1069.5)
+scale = Vector2(1.220, 1.220)
 texture = ExtResource("d_ventana_dia")
 
 [node name="Reloj" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(259.3, -1079.7)
-scale = Vector2(1.356, 1.356)
+position = Vector2(255.9, -1089.8)
+scale = Vector2(1.220, 1.220)
 texture = ExtResource("d_reloj")
 
 [node name="Guirnalda" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(-452.5, -1147.5)
-scale = Vector2(1.186, 1.186)
+position = Vector2(-333.9, -1150.8)
+scale = Vector2(0.695, 0.695)
 texture = ExtResource("d_guirnalda")
 
 [node name="Cuadro" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(-316.9, -1045.8)
+position = Vector2(-330.5, -1011.9)
 rotation = -0.04
-scale = Vector2(1.271, 1.271)
-texture = ExtResource("d_cuadro_familia")
-
-[node name="Cuadrito" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(259.3, -876.3)
-rotation = 0.05
-scale = Vector2(1.017, 1.017)
+scale = Vector2(1.220, 1.220)
 texture = ExtResource("d_cuadro_familia")
 
 [node name="CajaDeJuguetes" type="Sprite2D" parent="PisoHabitacion1" unique_id=1606732819]
@@ -189,7 +206,9 @@ position = Vector2(585.5, 1117.5)
 shape = SubResource("RectangleShape2D_5tk0b")
 
 [node name="Area2D3" parent="." unique_id=531890779 instance=ExtResource("15_nd6i1")]
-position = Vector2(5, 717)
+position = Vector2(436.0, 1010.0)
+rotation = -0.3
+scale = Vector2(1.0000, 1.0000)
 
 [node name="Aparicion" type="Marker2D" parent="Area2D"]
 position = Vector2(0, 281.6)

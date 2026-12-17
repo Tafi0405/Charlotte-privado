@@ -6,7 +6,9 @@ extends Sprite2D
 ## Nombre que se muestra al encontrarlo. Vacío: no se muestra.
 @export var nombre: String = ""
 ## Hasta qué distancia se alcanza.
-@export var radio: float = 110.0
+@export var radio: float = 62.0
+## Corre la zona, para objetos apoyados arriba de un mueble.
+@export var desvio: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -22,6 +24,8 @@ func _ready() -> void:
 	zona.add_child(forma)
 	add_child(zona)
 	zona.global_scale = Vector2.ONE
+	zona.global_rotation = 0.0
+	zona.global_position = global_position + desvio
 	zona.body_entered.connect(_on_body_entered)
 	zona.body_exited.connect(_on_body_exited)
 

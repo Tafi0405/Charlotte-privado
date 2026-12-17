@@ -43,6 +43,9 @@
 [ext_resource type="PackedScene" path="res://luz.tscn" id="d_luz"]
 [ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
 
+[sub_resource type="RectangleShape2D" id="solido_LibrosPiso"]
+size = Vector2(116, 40)
+
 [sub_resource type="ShaderMaterial" id="mat_pared"]
 shader = ExtResource("d_pared")
 shader_parameter/color_a = Color(0.435, 0.482, 0.651, 1)
@@ -81,19 +84,26 @@ texture = ExtResource("1_464l0")
 self_modulate = Color(0.86, 0.74, 0.72, 1)
 
 [node name="Alfombra" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(5.1, 84.7)
-scale = Vector2(1.695, 1.695)
+position = Vector2(-147.5, -8.5)
+scale = Vector2(0.881, 0.881)
 texture = ExtResource("d_alfombra_actual")
 
 [node name="LibrosPiso" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(-113.6, 542.4)
-rotation = -0.1
-scale = Vector2(1.271, 1.271)
+position = Vector2(-788.1, -25.4)
+rotation = -0.06
+scale = Vector2(1.220, 1.220)
 texture = ExtResource("d_libros_piso")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="PisoHabitacion1/LibrosPiso"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PisoHabitacion1/LibrosPiso/StaticBody2D"]
+position = Vector2(0, 18)
+shape = SubResource("solido_LibrosPiso")
+
 [node name="AreaDiario3" parent="PisoHabitacion1" unique_id=390869361 instance=ExtResource("2_pm0kf")]
-position = Vector2(-391.52545, -584.74585)
-scale = Vector2(1.6949153, 1.6949153)
+position = Vector2(262.7, -220.3)
+rotation = 0.16
+scale = Vector2(1.6949, 1.6949)
 
 [node name="ParedHabitacionH3" type="Sprite2D" parent="PisoHabitacion1" unique_id=1619199378]
 position = Vector2(-3, -893)
@@ -128,11 +138,6 @@ texture = ExtResource("8_y5ypl")
 position = Vector2(-298, -94)
 texture = ExtResource("9_n24t7")
 
-[node name="Luces" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(471.2, -1139.0)
-scale = Vector2(1.051, 1.051)
-texture = ExtResource("d_luces")
-
 [node name="BordeHabitacion" type="Sprite2D" parent="PisoHabitacion1" unique_id=1420401315]
 position = Vector2(3, -273)
 texture = ExtResource("3_6r20l")
@@ -150,7 +155,7 @@ position = Vector2(-105, 287)
 texture = ExtResource("13_jiuyv")
 script = ExtResource("92_rec")
 nombre = "Acuarelas"
-radio = 110.0
+radio = 66.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="PisoHabitacion1/ArmarioH3" unique_id=1768171207]
 
@@ -250,14 +255,15 @@ position = Vector2(-322, -681)
 texture = ExtResource("27_76xgw")
 script = ExtResource("92_rec")
 nombre = "Foto de un viaje"
-radio = 210.0
+radio = 62.0
+desvio = Vector2(0, 195)
 
 [node name="MedallaRecogibleH3" type="Sprite2D" parent="PisoHabitacion1" unique_id=115799020]
 position = Vector2(553, 317)
 texture = ExtResource("28_iy63t")
 script = ExtResource("92_rec")
 nombre = "Medalla de segundo lugar"
-radio = 110.0
+radio = 66.0
 
 [node name="Area2D" parent="." unique_id=38745001 instance=ExtResource("29_gqjh0")]
 position = Vector2(595, 218.99998)

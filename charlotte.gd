@@ -74,6 +74,7 @@ func _ordenar_profundidad() -> void:
 				mueble is Sprite2D
 				and objeto.get_parent() == mueble.get_parent()
 				and objeto.get_index() > mueble.get_index()
+				and _rect(objeto).get_area() < _rect(mueble).get_area()
 				and _rect(mueble).intersects(_rect(objeto))
 			):
 				objeto.z_as_relative = false

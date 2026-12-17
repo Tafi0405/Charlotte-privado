@@ -1,23 +1,21 @@
 [gd_scene format=3 uid="uid://bbloj8u2nd5su"]
 
 [ext_resource type="Script" path="res://papel.gd" id="1_i2cl1"]
-[ext_resource type="Texture2D" uid="uid://c5wcn187xmwt6" path="res://Assets/Habitacion3/Papel(para los dibujos en H1 y las notas de diario en H2).png" id="2_khcqy"]
+[ext_resource type="Texture2D" uid="uid://way8k20gulap" path="res://Assets/Habitacion3/HojaDibujo3_H3.drawio.png" id="2_khcqy"]
 [ext_resource type="Texture2D" uid="uid://c6adot4rj0kbt" path="res://Assets/Habitacion3/HojaDiario_H3.png" id="3_yf6co"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_amhv0"]
-size = Vector2(248, 210)
+[sub_resource type="CircleShape2D" id="RectangleShape2D_amhv0"]
+radius = 62
 
 [node name="AreaDiario3" type="Area2D" unique_id=390869361]
 script = ExtResource("1_i2cl1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=535136238]
-position = Vector2(392, 222)
+position = Vector2(0, 0)
 shape = SubResource("RectangleShape2D_amhv0")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1947607958]
-position = Vector2(372.00006, 520)
-rotation = 1.5707964
-scale = Vector2(0.5055, 0.4555)
+scale = Vector2(0.27, 0.27)
 texture = ExtResource("2_khcqy")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1856995949]

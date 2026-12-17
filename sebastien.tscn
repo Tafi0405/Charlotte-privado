@@ -19,8 +19,57 @@ region = Rect2(1024, 0, 512, 512)
 atlas = ExtResource("2")
 region = Rect2(1536, 0, 512, 512)
 
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("2")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("2")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("2")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("2")
+region = Rect2(1536, 512, 512, 512)
+
 [sub_resource type="SpriteFrames" id="cuadros"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("f5")
+}],
+"loop": 1,
+"name": &"CaminarBien",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f5")
+}],
+"loop": 1,
+"name": &"ParadoBien",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f4")
+}],
+"loop": 1,
+"name": &"SentadoAtento",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("f2")
@@ -60,7 +109,7 @@ radius = 22.0
 height = 110.0
 
 [sub_resource type="CircleShape2D" id="zona"]
-radius = 220.0
+radius = 190.0
 
 [node name="Sebastien" type="StaticBody2D" groups=["npc"]]
 script = ExtResource("1")
