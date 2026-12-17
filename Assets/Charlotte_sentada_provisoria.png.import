@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkb4awe5bbrm7"
-path="res://.godot/imported/Sebastien_provisorio.svg-3b50b72beb4c308f46929ce9d1937210.ctex"
+uid="uid://ccsdrbgiuawp"
+path="res://.godot/imported/Charlotte_sentada_provisoria.png-0e8dad75401d909fe91b3f36b88d2eb6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sebastien_provisorio.svg"
-dest_files=["res://.godot/imported/Sebastien_provisorio.svg-3b50b72beb4c308f46929ce9d1937210.ctex"]
+source_file="res://Assets/Charlotte_sentada_provisoria.png"
+dest_files=["res://.godot/imported/Charlotte_sentada_provisoria.png-0e8dad75401d909fe91b3f36b88d2eb6.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

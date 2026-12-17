@@ -199,7 +199,7 @@ texture = ExtResource("26_kcs0p")
 polygon = PackedVector2Array(-2, -1, 1169, -4, 1165, 368, 52, 381, 44, 1122, 1120, 1117, 1124, 384, 1172, 386, 1169, 1164, -12, 1166)
 
 [node name="Sebastien" parent="." instance=ExtResource("91_seb")]
-position = Vector2(585, 640)
+position = Vector2(585, 545)
 
 [node name="Charlotte" parent="." instance=ExtResource("29_qxapj")]
 position = Vector2(579, 1018)

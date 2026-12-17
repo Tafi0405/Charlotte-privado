@@ -51,7 +51,7 @@ position = Vector2(-3, -293)
 texture = ExtResource("2_eo3v1")
 
 [node name="AreaDibujo3" parent="PisoHabitacion1" unique_id=1651366881 instance=ExtResource("13_rpkj0")]
-position = Vector2(150.84729, -930.5083)
+position = Vector2(131, -859)
 
 [node name="ParedHabitacion1" type="Sprite2D" parent="PisoHabitacion1" unique_id=1697212375]
 position = Vector2(-4, -904)
@@ -95,9 +95,10 @@ texture = ExtResource("9_myi8q")
 position = Vector2(-1.6269531, 89.864685)
 shape = SubResource("RectangleShape2D_hm1kj")
 
-[node name="Area2D" parent="PisoHabitacion1" unique_id=1742748351 instance=ExtResource("11_myi8q")]
+[node name="Area2D" parent="PisoHabitacion1" unique_id=1742748351 node_paths=PackedStringArray("contenido") instance=ExtResource("11_myi8q")]
 position = Vector2(615.2542, -754.2371)
 scale = Vector2(0.909, 0.909)
+contenido = NodePath("../AreaDibujo3")
 
 [node name="Area2D" parent="." unique_id=2095812903 instance=ExtResource("12_myi8q")]
 position = Vector2(590, 225.99998)

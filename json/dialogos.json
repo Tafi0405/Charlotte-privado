@@ -46,6 +46,9 @@
 				"resultado": "escuchado",
 				"lineas": [
 					{
+						"accion": "sentarse"
+					},
+					{
 						"quien": "CHARLOTTE",
 						"texto": "Vi tus trofeos viejos, Sebastien... y las notas. Te exigieron ser perfecto desde los seis años."
 					},
@@ -70,6 +73,9 @@
 						"texto": "Tus decisiones finalmente son tuyas, Sebastien. Vamos."
 					},
 					{
+						"accion": "levantarse"
+					},
+					{
 						"quien": "SEBASTIEN",
 						"texto": "Nadie... nunca se había detenido a mirar lo que me dolía. Gracias, Charlotte."
 					}
@@ -80,12 +86,18 @@
 				"resultado": "apurado",
 				"lineas": [
 					{
+						"accion": "acercarse"
+					},
+					{
 						"quien": "CHARLOTTE",
 						"texto": "Sebastien, no hay tiempo para lamentarse. Tienes 24 años, levántate."
 					},
 					{
 						"quien": "CHARLOTTE",
 						"texto": "Necesitamos salir de aquí ya."
+					},
+					{
+						"accion": "levantarse"
 					},
 					{
 						"quien": "SEBASTIEN",

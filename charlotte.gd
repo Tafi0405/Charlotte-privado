@@ -22,6 +22,7 @@ var paginas_en_mano: Array = []
 
 var _mirando: String = "Down"
 var _muerta: bool = false
+var _guiada: bool = false # La está moviendo una escena, no el jugador
 
 # Cosas con las que puede interactuar ahora: [nodo, texto del cartel]
 var _cercanos: Array = []
@@ -100,6 +101,10 @@ func teletransportar(destino: Vector2) -> void:
 # ==========================================
 
 func _physics_process(delta: float) -> void:
+	if _guiada:
+		z_index = _capa(global_position.y + PIES)
+		return
+
 	var direccion := Vector2.ZERO
 	if not bloqueado and not _muerta:
 		direccion = Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
@@ -137,8 +142,44 @@ func _animar(direccion: Vector2, rapidez: float) -> void:
 	animated_sprite.play(_mirando)
 
 
+# ==========================================
+# ESCENAS (la mueve el juego)
+# ==========================================
+
+func caminar_hasta(destino: Vector2, rapidez: float = 300.0) -> void:
+	_guiada = true
+	velocity = Vector2.ZERO
+	var camino := destino - global_position
+	if absf(camino.x) > absf(camino.y):
+		_mirando = "Right" if camino.x > 0.0 else "Left"
+	else:
+		_mirando = "Down" if camino.y > 0.0 else "Up"
+	animated_sprite.speed_scale = 1.8 * rapidez / walk_speed
+	animated_sprite.play(_mirando)
+
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", destino, maxf(camino.length() / rapidez, 0.05))
+	await tween.finished
+	animated_sprite.play("Idle" + _mirando)
+
+
+func sentarse() -> void:
+	_guiada = true
+	_mirando = "Down"
+	animated_sprite.play("Sentada")
+
+
+func levantarse() -> void:
+	mirar("Down")
+
+
+func mirar(hacia: String) -> void:
+	_mirando = hacia
+	animated_sprite.play("Idle" + hacia)
+
+
 func _pisar() -> void:
-	if animated_sprite.frame % 2 == 0 and not animated_sprite.animation.begins_with("Idle"):
+	if animated_sprite.frame % 2 == 0 and animated_sprite.animation in ["Left", "Right", "Up", "Down"]:
 		Sonido.tocar("paso%d" % (1 + animated_sprite.frame / 2 % 2), randf_range(0.92, 1.08))
 
 

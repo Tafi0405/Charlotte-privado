@@ -1,6 +1,6 @@
 extends "res://papel.gd"
-## Diario con hojas arrancadas: primero hay que juntarlas y ordenarlas.
-## Una vez ordenadas se lee como cualquier otra hoja.
+## Diario con hojas arrancadas. No se ve en el piso: aparece solo al juntar
+## la última hoja, y también al tocar la puerta si quedó sin ordenar.
 
 ## Fragmentos en el orden correcto.
 @export_multiline var fragmentos: Array[String] = []
@@ -15,6 +15,9 @@ var _botones: Array[Button] = []
 func _ready() -> void:
 	super()
 	_panel.hide()
+	add_to_group("diario")
+	$Sprite2D.hide()
+	set_deferred("monitoring", false)
 
 	# Mostrarlos mezclados, nunca ya ordenados
 	for i in [2, 0, 1]:
@@ -27,20 +30,17 @@ func _ready() -> void:
 		_botones.append(boton)
 
 
-func interactuar(jugador: Node) -> void:
-	var puzzle = get_tree().get_first_node_in_group("puzzle")
-
-	if puzzle.hojas_ordenadas():
-		super(jugador)
-	elif puzzle.cantidad() < puzzle.total:
-		puzzle.avisar("Al diario le arrancaron hojas. Tienen que estar por acá.")
-	else:
-		_jugador = jugador
-		_jugador.bloquear(true)
-		_reiniciar("¿En qué orden van las hojas?")
-		_panel.show()
-		_botones[0].grab_focus()
-		set_process_input(true)
+func ordenar() -> void:
+	var jugador := get_tree().get_first_node_in_group("player")
+	if jugador.bloqueado:
+		return
+	_jugador = jugador
+	_jugador.bloquear(true)
+	Sonido.tocar("papel")
+	_reiniciar("¿En qué orden van las hojas?")
+	_panel.show()
+	_botones[0].grab_focus()
+	set_process_input(true)
 
 
 func _elegir(boton: Button) -> void:
@@ -58,7 +58,7 @@ func _elegir(boton: Button) -> void:
 	if _elegidos == [0, 1, 2]:
 		_panel.hide()
 		PlayerData.encontrar(PlayerData.nombre_escena(self) + "#orden")
-		super.interactuar(_jugador)
+		interactuar(_jugador)
 	else:
 		_reiniciar("Así no tiene sentido. Probar otra vez.")
 		_botones[0].grab_focus()
@@ -80,3 +80,4 @@ func _input(event: InputEvent) -> void:
 		_panel.hide()
 		set_process_input(false)
 		_jugador.bloquear(false)
+		get_tree().call_group("puzzle", "avisar", "Para ordenarlas hay que ir hasta la puerta.")

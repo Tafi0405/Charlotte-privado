@@ -16,7 +16,7 @@ var _tween: Tween = null
 func _ready() -> void:
 	add_to_group("puzzle")
 	mensaje.modulate.a = 0.0
-	PlayerData.pieza_encontrada.connect(_actualizar)
+	PlayerData.pieza_encontrada.connect(_al_encontrar)
 	_actualizar()
 
 
@@ -42,13 +42,19 @@ func _actualizar() -> void:
 	if resuelto() and estaba_cerrada:
 		Sonido.tocar("puerta_abre")
 		avisar("La puerta se abrió")
-	elif hay_que_ordenar and cantidad() >= total and not resuelto():
-		avisar("Están todas las hojas. Falta ordenarlas en el diario.")
+
+
+func _al_encontrar() -> void:
+	_actualizar()
+	# Con la última hoja en la mano, el diario se abre solo
+	if hay_que_ordenar and cantidad() >= total and not resuelto():
+		await get_tree().create_timer(0.6, false).timeout
+		get_tree().call_group("diario", "ordenar")
 
 
 func avisar_puerta_cerrada() -> void:
 	if hay_que_ordenar and cantidad() >= total:
-		avisar("La puerta no se abre. Falta ordenar las hojas del diario.")
+		get_tree().call_group("diario", "ordenar")
 	else:
 		avisar("La puerta no se abre. %s: %d de %d" % [nombre_piezas, cantidad(), total])
 

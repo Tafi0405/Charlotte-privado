@@ -5,10 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://bad5d2ls4xd4s" path="res://Assets/room/Armario abierto1.png" id="2_j4lat"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vguxi"]
-size = Vector2(594, 960)
+size = Vector2(594, 1130)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j4lat"]
-size = Vector2(596, 729)
+size = Vector2(596, 948)
 
 [node name="Area2D" type="Area2D"]
 script = ExtResource("1_j4lat")
@@ -19,11 +19,11 @@ sprite_abierto = ExtResource("2_j4lat")
 texture = ExtResource("1_xbtjx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(3, 1)
+position = Vector2(3, 85)
 shape = SubResource("RectangleShape2D_vguxi")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(2, -110.5)
+position = Vector2(0, 0)
 shape = SubResource("RectangleShape2D_j4lat")

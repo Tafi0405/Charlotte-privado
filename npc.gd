@@ -8,8 +8,13 @@ const MAPA := "res://mapa_mundo.tscn"
 @export var npc_id: String = "sebastien" # Identificador en el JSON
 @export var caja_dialogo_scene: PackedScene = preload("res://caja_dialogo.tscn")
 
+## Altura a la que salen de la habitación.
+@export var salida_y: float = 1230.0
+
 var _dialogo: Dictionary = {}
 var _caja: CanvasLayer
+
+@onready var dibujo: AnimatedSprite2D = $Dibujo
 
 
 func _ready() -> void:
@@ -31,26 +36,91 @@ func interactuar(jugador: Node) -> void:
 		return
 	jugador.bloquear(true)
 
-	# Escape saltea las líneas, pero la decisión siempre la toma el jugador
-	await _caja.mostrar_lineas(_dialogo["inicio"])
+	# La última línea se muestra junto con las opciones
+	var inicio: Array = _dialogo["inicio"]
 	var opciones: Array = _dialogo["opciones"]
+	await _caja.mostrar_lineas(inicio.slice(0, -1))
 	var elegida: int = await _caja.preguntar(
-		_dialogo["inicio"].back()["texto"], opciones[0]["texto"], opciones[1]["texto"]
+		inicio.back(), opciones[0]["texto"], opciones[1]["texto"]
 	)
+	_caja.ocultar()
 
 	if elegida == 0:
-		_caja.ocultar()
 		jugador.bloquear(false)
 		return
 
 	var opcion: Dictionary = opciones[elegida - 1]
 	PlayerData.rescatar(npc_id, opcion["resultado"])
-	# Si lo escucha, la habitación deja de encerrarlos
-	if opcion["resultado"] == "escuchado":
-		get_tree().call_group("ambiente", "aliviar")
-	await _caja.mostrar_lineas(opcion["lineas"])
-	_caja.ocultar()
+	await _actuar(opcion["lineas"], jugador)
+	await _salir_juntos(jugador, opcion["resultado"])
 	Transicion.cambiar(MAPA)
+
+
+## Recorre las líneas. Una línea con "accion" mueve a los personajes.
+## Escape saltea los textos, pero no lo que hacen.
+func _actuar(lineas: Array, jugador: Node) -> void:
+	var saltear := false
+	for linea in lineas:
+		if linea.has("accion"):
+			_caja.ocultar()
+			await _hacer(linea["accion"], jugador)
+		elif not saltear:
+			saltear = not await _caja.mostrar_lineas([linea])
+	_caja.ocultar()
+
+
+func _hacer(accion: String, jugador: Node) -> void:
+	# Se queda del lado en el que ya estaba
+	var lado := 1.0 if jugador.global_position.x > global_position.x else -1.0
+	match accion:
+		"acercarse":
+			await jugador.caminar_hasta(global_position + Vector2(115 * lado, 0))
+			jugador.mirar("Left" if lado > 0.0 else "Right")
+		"sentarse":
+			await jugador.caminar_hasta(global_position + Vector2(115 * lado, 0))
+			await _esperar(0.25)
+			jugador.sentarse()
+			# La habitación deja de encerrarlos
+			get_tree().call_group("ambiente", "aliviar")
+			await _esperar(0.7)
+		"levantarse":
+			jugador.levantarse()
+			await _esperar(0.35)
+			dibujo.play("Parado")
+			await _esperar(0.5)
+
+
+## Los dos caminan hasta la salida. Si lo escuchó van a la par;
+## si lo sacó a la fuerza, ella va adelante y lo lleva apurado.
+func _salir_juntos(jugador: Node, resultado: String) -> void:
+	var juntos := resultado == "escuchado"
+	var rapidez := 260.0 if juntos else 430.0
+	var lado := 1.0 if jugador.global_position.x > global_position.x else -1.0
+	var puerta := Vector2(global_position.x, salida_y)
+	$CollisionShape2D.set_deferred("disabled", true)
+
+	if not juntos:
+		# Lo agarra del brazo y tira de él
+		await jugador.caminar_hasta(global_position + Vector2(62 * lado, 75), rapidez)
+	_caminar(puerta + Vector2(-50 * lado if juntos else 0.0, 0.0 if juntos else -75.0), rapidez)
+	await jugador.caminar_hasta(puerta + Vector2(60 * lado, 0), rapidez)
+	await _esperar(0.15)
+
+
+func _caminar(destino: Vector2, rapidez: float) -> void:
+	dibujo.speed_scale = rapidez / 260.0
+	dibujo.play("Caminar")
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", destino, global_position.distance_to(destino) / rapidez)
+
+
+func _process(_delta: float) -> void:
+	if dibujo.animation == "Caminar":
+		z_index = 1000 + int(global_position.y + 55)
+
+
+func _esperar(segundos: float) -> void:
+	await get_tree().create_timer(segundos, false).timeout
 
 
 func _on_body_entered(body: Node2D) -> void:

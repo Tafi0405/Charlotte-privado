@@ -51,11 +51,12 @@ func mostrar_texto(texto: String) -> bool:
 
 
 ## Muestra una pregunta. Devuelve 1 o 2, o 0 si la salteó.
-func preguntar(texto: String, opcion1: String, opcion2: String) -> int:
+func preguntar(linea: Dictionary, opcion1: String, opcion2: String) -> int:
 	boton1.text = "1. " + opcion1
 	boton2.text = "2. " + opcion2
 
-	await _escribir(texto)
+	nombre_label.text = linea["quien"]
+	await _escribir(linea["texto"])
 	if _salteado:
 		return 0
 

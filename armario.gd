@@ -2,6 +2,8 @@ extends Area2D
 
 @export var sprite_cerrado: Texture2D
 @export var sprite_abierto: Texture2D
+## Hoja guardada adentro: solo se ve con el armario abierto.
+@export var contenido: Area2D
 
 var abierto := false
 
@@ -10,6 +12,7 @@ var abierto := false
 
 func _ready() -> void:
 	sprite.texture = sprite_cerrado
+	_mostrar_contenido()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
@@ -17,7 +20,17 @@ func _ready() -> void:
 func interactuar(jugador: Node) -> void:
 	abierto = not abierto
 	sprite.texture = sprite_abierto if abierto else sprite_cerrado
+	_mostrar_contenido()
 	jugador.cambiar_aviso(self, _texto_aviso())
+
+
+func _mostrar_contenido() -> void:
+	if contenido == null:
+		return
+	contenido.visible = abierto
+	contenido.z_as_relative = false
+	contenido.z_index = z_index + 1
+	contenido.set_deferred("monitoring", abierto)
 
 
 func _texto_aviso() -> String:
