@@ -11,6 +11,10 @@ const MAPA := "res://mapa_mundo.tscn"
 ## Altura a la que salen de la habitación.
 @export var salida_y: float = 1230.0
 
+## Audio opcional que dice al terminar la charla, mirando a Charlotte.
+## Para sacarlo: vaciar este campo en sebastien.tscn.
+@export var audio_final: AudioStream
+
 var _dialogo: Dictionary = {}
 var _caja: CanvasLayer
 var _cara := "" # "Bien" cuando lo escucharon
@@ -53,6 +57,7 @@ func interactuar(jugador: Node) -> void:
 	var opcion: Dictionary = opciones[elegida - 1]
 	PlayerData.rescatar(npc_id, opcion["resultado"])
 	await _actuar(opcion["lineas"], jugador)
+	await _decir_audio(jugador)
 	await _salir_juntos(jugador, opcion["resultado"])
 	Transicion.cambiar(MAPA)
 
@@ -94,6 +99,40 @@ func _hacer(accion: String, jugador: Node) -> void:
 			await _esperar(0.35)
 			dibujo.play("Parado" + _cara)
 			await _esperar(0.5)
+
+
+## Se miran y suena el audio. E lo saltea.
+func _decir_audio(jugador: Node) -> void:
+	if audio_final == null:
+		return
+	var a_la_derecha: bool = jugador.global_position.x > global_position.x
+	jugador.mirar("Left" if a_la_derecha else "Right")
+	dibujo.play("Perfil" + _cara)
+	dibujo.flip_h = a_la_derecha
+	await _esperar(0.5)
+
+	var voz := AudioStreamPlayer.new()
+	voz.stream = audio_final
+	voz.bus = &"SFX"
+	add_child(voz)
+	voz.play()
+
+	# Se mueve apenas mientras habla
+	var altura := dibujo.position.y
+	var hablar := create_tween().set_loops()
+	hablar.tween_property(dibujo, "position:y", altura - 4.0, 0.12)
+	hablar.tween_property(dibujo, "position:y", altura, 0.12)
+
+	while voz.playing or get_tree().paused:
+		await get_tree().process_frame
+		if Input.is_action_just_pressed("interactuar") and not get_tree().paused:
+			break
+
+	hablar.kill()
+	dibujo.position.y = altura
+	voz.queue_free()
+	await _esperar(0.4)
+	dibujo.flip_h = false
 
 
 ## Los dos caminan hasta la salida. Si lo escuchó van a la par;
