@@ -10,7 +10,18 @@ const ACCIONES: Array[String] = [
 ]
 
 
+const TAMANIOS: Array[Vector2i] = [
+	Vector2i(1024, 576), Vector2i(1280, 720), Vector2i(1366, 768),
+	Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440),
+	Vector2i(3840, 2160),
+]
+
+## Tamaño elegido para cuando no está en pantalla completa.
+var tamanio_ventana := Vector2i.ZERO
+
+
 func _ready() -> void:
+	tamanio_ventana = _tamanio_recomendado()
 	cargar()
 
 
@@ -31,6 +42,54 @@ func cambiar_pantalla_completa(activada: bool) -> void:
 	DisplayServer.window_set_mode(
 		DisplayServer.WINDOW_MODE_FULLSCREEN if activada else DisplayServer.WINDOW_MODE_WINDOWED
 	)
+	if not activada:
+		_aplicar_tamanio()
+
+
+# ==========================================
+# TAMAÑO DE LA VENTANA
+# ==========================================
+
+## Solo los tamaños que entran en el monitor del jugador.
+func tamanios_disponibles() -> Array[Vector2i]:
+	var pantalla := DisplayServer.screen_get_size()
+	var lista: Array[Vector2i] = []
+	for tamanio in TAMANIOS:
+		if tamanio.x <= pantalla.x and tamanio.y <= pantalla.y:
+			lista.append(tamanio)
+	if lista.is_empty():
+		lista.append(TAMANIOS[0])
+	return lista
+
+
+func cambiar_tamanio(tamanio: Vector2i) -> void:
+	tamanio_ventana = tamanio
+	if not pantalla_completa():
+		_aplicar_tamanio()
+
+
+func _tamanio_recomendado() -> Vector2i:
+	# El más grande que deja ver algo de escritorio alrededor
+	var elegido := tamanios_disponibles()[0]
+	for tamanio in tamanios_disponibles():
+		if tamanio.x <= DisplayServer.screen_get_size().x * 0.85:
+			elegido = tamanio
+	return elegido
+
+
+func _aplicar_tamanio() -> void:
+	# Esperar a que el sistema termine de salir de pantalla completa
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if pantalla_completa():
+		return
+	DisplayServer.window_set_size(tamanio_ventana)
+
+	# Centrada, pero sin que la barra del título quede fuera de la pantalla
+	var zona := DisplayServer.screen_get_usable_rect()
+	var lugar := zona.position + (zona.size - tamanio_ventana) / 2
+	var barra := DisplayServer.window_get_position().y - DisplayServer.window_get_position_with_decorations().y
+	DisplayServer.window_set_position(Vector2i(maxi(lugar.x, zona.position.x), maxi(lugar.y, zona.position.y + barra)))
 
 
 # ==========================================
@@ -81,6 +140,7 @@ func guardar() -> void:
 	config.set_value("audio", "musica", volumen("Musica"))
 	config.set_value("audio", "sfx", volumen("SFX"))
 	config.set_value("video", "fullscreen", pantalla_completa())
+	config.set_value("video", "tamanio", tamanio_ventana)
 	config.save(RUTA_CONFIG)
 
 
@@ -98,6 +158,9 @@ func cargar() -> void:
 
 	cambiar_volumen("Musica", config.get_value("audio", "musica", 1.0))
 	cambiar_volumen("SFX", config.get_value("audio", "sfx", 1.0))
+	var tamanio = config.get_value("video", "tamanio", tamanio_ventana)
+	if tamanio in tamanios_disponibles():
+		tamanio_ventana = tamanio
 	cambiar_pantalla_completa(config.get_value("video", "fullscreen", true))
 
 	for accion in ACCIONES:

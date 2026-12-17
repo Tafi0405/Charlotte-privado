@@ -18,9 +18,7 @@ func _ready() -> void:
 	_preparar_volumen(_caja.get_node("HSliderMusica"), "Musica")
 	_preparar_volumen(_caja.get_node("HSliderSFX"), "SFX")
 
-	var pantalla: CheckBox = _caja.get_node("CheckBoxFullscreen")
-	pantalla.set_pressed_no_signal(Ajustes.pantalla_completa())
-	pantalla.toggled.connect(Ajustes.cambiar_pantalla_completa)
+	_preparar_pantalla()
 
 	for accion in _botones:
 		_botones[accion].pressed.connect(_iniciar_remapeo.bind(accion))
@@ -28,6 +26,24 @@ func _ready() -> void:
 
 	_caja.get_node("BotonCerrar").pressed.connect(_on_cerrar_pressed)
 	_caja.get_node("BotonCerrar").grab_focus()
+
+
+func _preparar_pantalla() -> void:
+	var completa: CheckBox = _caja.get_node("Pantalla/CheckBoxFullscreen")
+	var lista: OptionButton = _caja.get_node("Pantalla/Tamanio")
+
+	for tamanio in Ajustes.tamanios_disponibles():
+		lista.add_item("%d x %d" % [tamanio.x, tamanio.y])
+		lista.set_item_metadata(-1, tamanio)
+		if tamanio == Ajustes.tamanio_ventana:
+			lista.select(lista.item_count - 1)
+	lista.item_selected.connect(func(i): Ajustes.cambiar_tamanio(lista.get_item_metadata(i)))
+
+	completa.set_pressed_no_signal(Ajustes.pantalla_completa())
+	lista.disabled = completa.button_pressed # En pantalla completa no se usa
+	completa.toggled.connect(func(activada):
+		lista.disabled = activada
+		Ajustes.cambiar_pantalla_completa(activada))
 
 
 func _preparar_volumen(slider: HSlider, bus: String) -> void:

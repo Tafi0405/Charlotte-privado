@@ -119,6 +119,17 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="boton_apagado"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.45, 0.36, 0.43, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
 [resource]
 Aviso/base_type = &"Label"
 Aviso/colors/font_color = Color(0, 0, 0, 1)
@@ -129,6 +140,8 @@ Button/colors/font_focus_color = Color(0.1, 0.04, 0.08, 1)
 Button/colors/font_hover_color = Color(0.1, 0.04, 0.08, 1)
 Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(0.15, 0.1, 0.14, 1)
+Button/styles/disabled = SubResource("boton_apagado")
 Button/styles/focus = SubResource("boton_foco")
 Button/styles/hover = SubResource("boton_encima")
 Button/styles/hover_pressed = SubResource("boton_apretado")

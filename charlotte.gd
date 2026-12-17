@@ -51,14 +51,36 @@ func _ready() -> void:
 
 ## Los muebles tapan a Charlotte si ella está detrás, y al revés.
 func _ordenar_profundidad() -> void:
-	for cuerpo in get_tree().current_scene.find_children("*", "StaticBody2D", true, false):
+	var escena := get_tree().current_scene
+	var muebles: Array[Node2D] = []
+
+	for cuerpo in escena.find_children("*", "StaticBody2D", true, false):
 		var forma := cuerpo.get_node_or_null("CollisionShape2D") as CollisionShape2D
 		var dibujo: Node2D = cuerpo if cuerpo.is_in_group("npc") else cuerpo.get_parent()
-		if forma == null or dibujo == get_tree().current_scene or dibujo.is_in_group("salida"):
+		if forma == null or dibujo == escena or dibujo.is_in_group("salida"):
 			continue
 		var base := (forma.global_transform * forma.shape.get_rect()).end.y
 		dibujo.z_as_relative = false
 		dibujo.z_index = _capa(base)
+		muebles.append(dibujo)
+
+	# Los objetos sueltos que están apoyados en un mueble van encima de él
+	for objeto in escena.find_children("*", "Sprite2D", true, false):
+		if objeto.z_index != 0 or objeto.get_parent() in muebles:
+			continue
+		for mueble in muebles:
+			if (
+				mueble is Sprite2D
+				and objeto.get_parent() == mueble.get_parent()
+				and objeto.get_index() > mueble.get_index()
+				and _rect(mueble).intersects(_rect(objeto))
+			):
+				objeto.z_as_relative = false
+				objeto.z_index = maxi(objeto.z_index, mueble.z_index + 1)
+
+
+func _rect(dibujo: Sprite2D) -> Rect2:
+	return dibujo.global_transform * dibujo.get_rect()
 
 
 func _capa(altura: float) -> int:
