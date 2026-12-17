@@ -40,7 +40,7 @@ scale = Vector2(1.36, 1.73)
 texture = ExtResource("1_yydeg")
 
 [node name="Piso2" type="Sprite2D" parent="."]
-position = Vector2(0, 1186)
+position = Vector2(0, 1136)
 self_modulate = Color(1.15, 0.9, 0.72, 1)
 scale = Vector2(1.36, 1.73)
 texture = ExtResource("1_yydeg")
@@ -51,7 +51,7 @@ scale = Vector2(1.503, 1.73)
 texture = ExtResource("2_7fevf")
 
 [node name="Borde2" type="Sprite2D" parent="."]
-position = Vector2(4, 1186)
+position = Vector2(4, 1136)
 scale = Vector2(1.503, 1.73)
 texture = ExtResource("2_7fevf")
 
@@ -104,11 +104,11 @@ position = Vector2(0, -370)
 shape = SubResource("fondo")
 
 [node name="Abajo" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(0, 1850)
+position = Vector2(0, 1800)
 shape = SubResource("fondo")
 
 [node name="SalidaMapa" type="Area2D" parent="."]
-position = Vector2(0, 1770)
+position = Vector2(0, 1720)
 script = ExtResource("6_25egh")
 next_scene_path = "res://mapa_mundo.tscn"
 
@@ -131,7 +131,7 @@ range_z_max = 4096
 position = Vector2(0, -60)
 zoom = Vector2(0.62, 0.62)
 limit_top = -620
-limit_bottom = 1790
+limit_bottom = 1735
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
