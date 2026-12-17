@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://npc.gd" id="1"]
-[ext_resource type="AudioStream" path="res://Sonidos/sebastien_broma.ogg" id="broma"]
 [ext_resource type="Texture2D" path="res://Assets/Sebastien_caminar_provisorio.png" id="3"]
 [ext_resource type="Texture2D" path="res://Assets/Sebastien_provisorio.png" id="2"]
 
@@ -223,7 +222,6 @@ radius = 190.0
 
 [node name="Sebastien" type="StaticBody2D" groups=["npc"]]
 script = ExtResource("1")
-audio_final = ExtResource("broma")
 
 [node name="Sombra" type="Sprite2D" parent="."]
 position = Vector2(0, 51)
