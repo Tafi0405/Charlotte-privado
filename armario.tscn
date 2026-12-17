@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://djhwnerbc1aq6" path="res://armario.gd" id="1_j4lat"]
 [ext_resource type="Texture2D" uid="uid://crv7s6xme4wss" path="res://Assets/room/Armario.png" id="1_xbtjx"]
-[ext_resource type="Texture2D" uid="uid://bad5d2ls4xd4s" path="res://Assets/room/Armario abierto1.png" id="2_j4lat"]
+[ext_resource type="Texture2D" path="res://Assets/room/Armario_abierto_infancia.png" id="2_j4lat"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vguxi"]
 size = Vector2(594, 1130)

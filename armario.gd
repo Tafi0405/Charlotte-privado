@@ -2,8 +2,6 @@ extends Area2D
 
 @export var sprite_cerrado: Texture2D
 @export var sprite_abierto: Texture2D
-## Corrige que el dibujo abierto es más ancho por la puerta.
-@export var ajuste_abierto: Vector2 = Vector2(-47.5, -4)
 ## Hoja guardada adentro: solo se ve con el armario abierto.
 @export var contenido: Area2D
 
@@ -22,7 +20,6 @@ func _ready() -> void:
 func interactuar(jugador: Node) -> void:
 	abierto = not abierto
 	sprite.texture = sprite_abierto if abierto else sprite_cerrado
-	sprite.offset = ajuste_abierto if abierto else Vector2.ZERO
 	_mostrar_contenido()
 	jugador.cambiar_aviso(self, _texto_aviso())
 

@@ -32,7 +32,7 @@
 [ext_resource type="Shader" path="res://pared.gdshader" id="d_pared"]
 [ext_resource type="PackedScene" path="res://luz.tscn" id="d_luz"]
 [ext_resource type="PackedScene" path="res://polvo.tscn" id="d_polvo"]
-[ext_resource type="Texture2D" uid="uid://d2fbixlsn83k0" path="res://Assets/Habitacion2/Armario abierto 2_H2.png" id="95_arm"]
+[ext_resource type="Texture2D" path="res://Assets/Habitacion2/Armario_abierto_adolescencia.png" id="95_arm"]
 
 [sub_resource type="RectangleShape2D" id="solido_LibrosPiso"]
 size = Vector2(116, 40)
@@ -123,9 +123,9 @@ scale = Vector2(0.678, 0.678)
 texture = ExtResource("d_luces")
 
 [node name="Cuadro" type="Sprite2D" parent="PisoHabitacion1"]
-position = Vector2(230.5, -1089.8)
-rotation = 0.1
-scale = Vector2(0.712, 0.712)
+position = Vector2(249.2, -1069.5)
+rotation = 0.07
+scale = Vector2(0.56, 0.56)
 texture = ExtResource("d_cuadro_familia")
 
 [node name="BordeHabitacion" type="Sprite2D" parent="PisoHabitacion1" unique_id=1660089633]
@@ -202,7 +202,6 @@ shape = SubResource("RectangleShape2D_8me76")
 [node name="Area2D" parent="PisoHabitacion1" unique_id=1659127574 instance=ExtResource("13_2hnub")]
 position = Vector2(596, -706)
 sprite_abierto = ExtResource("95_arm")
-ajuste_abierto = Vector2(-50.5, -4)
 
 [node name="LataTiradaH2" type="Sprite2D" parent="PisoHabitacion1" unique_id=1716691827]
 position = Vector2(408, 157.99988)
