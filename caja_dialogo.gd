@@ -82,7 +82,16 @@ func _escribir(texto: String) -> void:
 	_tween = create_tween()
 	_tween.tween_property(texto_label, "visible_ratio", 1.0, texto.length() * velocidad_escritura)
 	_tween.finished.connect(_escrito.emit)
+	_sonar_letras()
 	await _escrito
+
+
+func _sonar_letras() -> void:
+	# Cada personaje tiene un tono de voz distinto
+	var tono := 0.8 + (hash(nombre_label.text) % 5) * 0.15
+	while _estado == Estado.ESCRIBIENDO and is_inside_tree():
+		Sonido.tocar("letra", tono * randf_range(0.95, 1.05))
+		await get_tree().create_timer(0.07).timeout
 
 
 func _elegir(opcion: int) -> void:

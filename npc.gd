@@ -45,6 +45,9 @@ func interactuar(jugador: Node) -> void:
 
 	var opcion: Dictionary = opciones[elegida - 1]
 	PlayerData.rescatar(npc_id, opcion["resultado"])
+	# Si lo escucha, la habitación deja de encerrarlos
+	if opcion["resultado"] == "escuchado":
+		get_tree().call_group("ambiente", "aliviar")
 	await _caja.mostrar_lineas(opcion["lineas"])
 	_caja.ocultar()
 	Transicion.cambiar(MAPA)

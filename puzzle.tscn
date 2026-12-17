@@ -28,3 +28,29 @@ grow_vertical = 0
 theme_type_variation = &"Aviso"
 text = "..."
 horizontal_alignment = 1
+
+[node name="Objeto" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lista" type="VBoxContainer" parent="Objeto"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Imagen" type="TextureRect" parent="Objeto/Lista"]
+custom_minimum_size = Vector2(260, 180)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nombre" type="Label" parent="Objeto/Lista"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Objeto"
+horizontal_alignment = 1

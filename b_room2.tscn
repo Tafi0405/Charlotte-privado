@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://puzzle.tscn" id="91_puzzle"]
 [ext_resource type="Script" path="res://recogible.gd" id="92_rec"]
 [ext_resource type="Texture2D" path="res://Assets/Habitacion2/HojaRota.svg" id="93_hoja"]
+[ext_resource type="PackedScene" path="res://ambiente.tscn" id="94_amb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3w3t2"]
 radius = 76.27124
@@ -149,7 +150,7 @@ script = ExtResource("92_rec")
 texto_aviso = "Recoger hoja"
 
 [node name="HojaRota3" type="Sprite2D" parent="."]
-position = Vector2(860, 590)
+position = Vector2(850, 705)
 rotation = 1.1
 texture = ExtResource("93_hoja")
 script = ExtResource("92_rec")
@@ -189,3 +190,6 @@ position = Vector2(-3, 1047.0)
 nombre_piezas = "Hojas"
 hay_que_ordenar = true
 puerta = NodePath("../Area2D")
+
+[node name="Ambiente" parent="." instance=ExtResource("94_amb")]
+encierro = 0.4

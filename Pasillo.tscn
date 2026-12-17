@@ -5,62 +5,118 @@
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="3_nyyd1"]
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="5_25egh"]
 [ext_resource type="Script" uid="uid://b4mly0aq3lwt0" path="res://Scenes/SceneChange.gd" id="6_25egh"]
+[ext_resource type="PackedScene" uid="uid://db8r632kdv2aj" path="res://Puerta.tscn" id="7_puerta"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ddicg"]
-size = Vector2(186.5, 49.5)
+[sub_resource type="RectangleShape2D" id="lado"]
+size = Vector2(120, 2700)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_otjec"]
-size = Vector2(204, 59.5)
+[sub_resource type="RectangleShape2D" id="fondo"]
+size = Vector2(700, 100)
 
-[node name="Node2D" type="Node2D" unique_id=1043752906]
+[sub_resource type="RectangleShape2D" id="salida"]
+size = Vector2(440, 60)
 
-[node name="PisoPasillo" type="Sprite2D" parent="." unique_id=325219103]
-position = Vector2(395.5, 242.5)
-scale = Vector2(0.5668605, 0.720524)
+[sub_resource type="Gradient" id="Gradient_luz"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="Textura_luz"]
+gradient = SubResource("Gradient_luz")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Oscuridad" type="CanvasModulate" parent="."]
+color = Color(0.2, 0.17, 0.3, 1)
+
+[node name="Piso1" type="Sprite2D" parent="."]
+scale = Vector2(1.36, 1.73)
 texture = ExtResource("1_yydeg")
 
-[node name="BordePasillo" type="Sprite2D" parent="." unique_id=1363543018]
-position = Vector2(398.50003, 241)
-scale = Vector2(0.6263941, 0.7207977)
+[node name="Piso2" type="Sprite2D" parent="."]
+position = Vector2(0, 1186)
+scale = Vector2(1.36, 1.73)
+texture = ExtResource("1_yydeg")
+
+[node name="Borde1" type="Sprite2D" parent="."]
+position = Vector2(4, 0)
+scale = Vector2(1.503, 1.73)
 texture = ExtResource("2_7fevf")
 
-[node name="Charlotte" parent="." unique_id=1185873592 instance=ExtResource("3_nyyd1")]
-position = Vector2(391, 282)
+[node name="Borde2" type="Sprite2D" parent="."]
+position = Vector2(4, 1186)
+scale = Vector2(1.503, 1.73)
+texture = ExtResource("2_7fevf")
 
-[node name="MenuPausa" parent="." unique_id=1901257817 instance=ExtResource("5_25egh")]
+[node name="Pared" type="ColorRect" parent="."]
+offset_left = -226.0
+offset_top = -610.0
+offset_right = 226.0
+offset_bottom = -290.0
+color = Color(0.83, 0.9, 0.96, 1)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2028496328]
+[node name="Zocalo" type="ColorRect" parent="."]
+offset_left = -226.0
+offset_top = -298.0
+offset_right = 226.0
+offset_bottom = -286.0
+color = Color(0, 0, 0, 1)
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1528023894]
-polygon = PackedVector2Array(303, 0, 299, 485, 8, 485, 4, -7)
-
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2059137626]
-polygon = PackedVector2Array(491, -3, 490, 483, 866, 490, 859, 3)
-
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2035841460]
-polygon = PackedVector2Array(296, -3, 487, 0, 299, 16)
-
-[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=592554800]
-polygon = PackedVector2Array(299, 469, 299, 488, 491, 490)
-
-[node name="Area2D" type="Area2D" parent="." unique_id=320746358]
-script = ExtResource("6_25egh")
+[node name="Puerta" parent="." instance=ExtResource("7_puerta")]
+position = Vector2(0, -455)
+scale = Vector2(0.76, 0.76)
 next_scene_path = "res://b_room.tscn"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1651026835]
-position = Vector2(398.75, 40.25)
-shape = SubResource("RectangleShape2D_ddicg")
+[node name="Aparicion" type="Marker2D" parent="Puerta"]
+position = Vector2(0, 282)
 
-[node name="Area2D2" type="Area2D" parent="." unique_id=650608924]
+[node name="Paredes" type="StaticBody2D" parent="."]
+
+[node name="Izquierda" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(-284, 590)
+shape = SubResource("lado")
+
+[node name="Derecha" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(284, 590)
+shape = SubResource("lado")
+
+[node name="Arriba" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(0, -370)
+shape = SubResource("fondo")
+
+[node name="Abajo" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(0, 1850)
+shape = SubResource("fondo")
+
+[node name="SalidaMapa" type="Area2D" parent="."]
+position = Vector2(0, 1770)
 script = ExtResource("6_25egh")
 next_scene_path = "res://mapa_mundo.tscn"
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D2" unique_id=671427264]
-position = Vector2(397, 455.75)
-shape = SubResource("RectangleShape2D_otjec")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaMapa"]
+shape = SubResource("salida")
 
-[node name="Aparicion" type="Marker2D" parent="Area2D"]
-position = Vector2(397, 150)
+[node name="Charlotte" parent="." instance=ExtResource("3_nyyd1")]
+position = Vector2(0, 1520)
 
-[node name="Aparicion" type="Marker2D" parent="Area2D2"]
-position = Vector2(397, 355)
+[node name="Luz" type="PointLight2D" parent="Charlotte"]
+position = Vector2(0, -40)
+energy = 1.3
+color = Color(1, 0.9, 0.75, 1)
+texture = SubResource("Textura_luz")
+texture_scale = 1.7
+range_z_min = -4096
+range_z_max = 4096
+
+[node name="Camera2D" type="Camera2D" parent="Charlotte"]
+position = Vector2(0, -60)
+zoom = Vector2(0.62, 0.62)
+limit_top = -620
+limit_bottom = 1790
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="MenuPausa" parent="." instance=ExtResource("5_25egh")]

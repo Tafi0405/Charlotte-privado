@@ -25,7 +25,9 @@ func _ready() -> void:
 		boton.disabled = not disponible
 		boton.focus_mode = Control.FOCUS_ALL if disponible else Control.FOCUS_NONE
 		if not disponible:
-			boton.modulate = Color(0.55, 0.5, 0.6, 0.85)
+			boton.self_modulate = Color(0.35, 0.32, 0.4)
+			boton.get_node("Label").modulate = Color(1, 1, 1, 0.6)
+			boton.get_node("Label").text += "\n(próximamente)"
 		if PlayerData.ninos.has(NIVELES[nombre]["nino"]):
 			boton.get_node("Label").text += " ✓"
 

@@ -8,8 +8,9 @@
 [sub_resource type="Theme" id="Theme_yx4vv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7me2p"]
+line_spacing = -3.0
 font_size = 13
-outline_size = 5
+outline_size = 6
 outline_color = Color(0.1, 0.03, 0.12, 1)
 shadow_size = 0
 shadow_color = Color(0.003921569, 0.09019608, 0.07450981, 1)
@@ -47,7 +48,7 @@ follow_viewport_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="CenterContainer/puffland_mapa_mundp" unique_id=1778961192]
 position = Vector2(432, 243)
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.33, 0.33)
 texture = ExtResource("2_gvyvs")
 
 [node name="botones_niveles" type="CanvasLayer" parent="CenterContainer/puffland_mapa_mundp/Sprite2D" unique_id=1969750306]
@@ -75,10 +76,11 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -45.0
-offset_top = -15.0
-offset_right = 45.0
-offset_bottom = 1.0
+offset_left = -60.0
+offset_top = -19.0
+offset_right = 60.0
+offset_bottom = 0.0
+grow_vertical = 0
 text = "Sebastien"
 label_settings = SubResource("LabelSettings_7me2p")
 horizontal_alignment = 1
@@ -95,9 +97,9 @@ texture_normal = ExtResource("3_gvyvs")
 ignore_texture_size = true
 stretch_mode = 6
 metadata/_edit_group_ = true
-offset_left = 56.0
+offset_left = 108.0
 offset_top = 107.0
-offset_right = 84.0
+offset_right = 136.0
 offset_bottom = 135.0
 
 [node name="Label" type="Label" parent="CenterContainer/puffland_mapa_mundp/Sprite2D/botones_niveles/TBNiv2" unique_id=2073393916]
@@ -105,10 +107,11 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -45.0
-offset_top = -15.0
-offset_right = 45.0
-offset_bottom = 1.0
+offset_left = -60.0
+offset_top = -19.0
+offset_right = 60.0
+offset_bottom = 0.0
+grow_vertical = 0
 text = "Michelle"
 label_settings = SubResource("LabelSettings_7me2p")
 horizontal_alignment = 1
@@ -135,10 +138,11 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -45.0
-offset_top = -15.0
-offset_right = 45.0
-offset_bottom = 1.0
+offset_left = -60.0
+offset_top = -19.0
+offset_right = 60.0
+offset_bottom = 0.0
+grow_vertical = 0
 text = "Damien"
 label_settings = SubResource("LabelSettings_7me2p")
 horizontal_alignment = 1
@@ -165,10 +169,11 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -45.0
-offset_top = -15.0
-offset_right = 45.0
-offset_bottom = 1.0
+offset_left = -60.0
+offset_top = -19.0
+offset_right = 60.0
+offset_bottom = 0.0
+grow_vertical = 0
 text = "Alexander"
 label_settings = SubResource("LabelSettings_7me2p")
 horizontal_alignment = 1
@@ -222,15 +227,11 @@ color = Color(0.16, 0.08, 0.2, 1)
 metadata/_edit_group_ = true
 
 [node name="BAtras" type="Button" parent="CenterContainer/mapa_mundo_fondo/fondo_mapa_mundo" unique_id=220482423]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -60.0
-offset_top = 6.0
-offset_right = 60.0
-offset_bottom = 44.0
-grow_horizontal = 2
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 140.0
+offset_bottom = 54.0
 text = "Atrás"
 metadata/_edit_group_ = true
 

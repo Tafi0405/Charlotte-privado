@@ -40,6 +40,7 @@ func _actualizar() -> void:
 	puerta.bloquear(not resuelto())
 
 	if resuelto() and estaba_cerrada:
+		Sonido.tocar("puerta_abre")
 		avisar("La puerta se abrió")
 	elif hay_que_ordenar and cantidad() >= total and not resuelto():
 		avisar("Están todas las hojas. Falta ordenarlas en el diario.")
@@ -50,6 +51,18 @@ func avisar_puerta_cerrada() -> void:
 		avisar("La puerta no se abre. Falta ordenar las hojas del diario.")
 	else:
 		avisar("La puerta no se abre. %s: %d de %d" % [nombre_piezas, cantidad(), total])
+
+
+## Muestra en grande el objeto que se acaba de encontrar.
+func mostrar_objeto(imagen: Texture2D, nombre: String) -> void:
+	$Objeto/Lista/Imagen.texture = imagen
+	$Objeto/Lista/Nombre.text = nombre
+	$Objeto.modulate.a = 0.0
+	$Objeto.show()
+	var tween := create_tween()
+	tween.tween_property($Objeto, "modulate:a", 1.0, 0.25)
+	tween.tween_property($Objeto, "modulate:a", 0.0, 0.5).set_delay(1.8)
+	tween.tween_callback($Objeto.hide)
 
 
 func avisar(texto: String) -> void:

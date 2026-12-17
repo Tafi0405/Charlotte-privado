@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://c5al5wncvlm8c" path="res://charlotte.tscn" id="29_qxapj"]
 [ext_resource type="PackedScene" uid="uid://bfa6kgnx2npom" path="res://menu_pausa.tscn" id="30_prbda"]
 [ext_resource type="PackedScene" path="res://sebastien.tscn" id="91_seb"]
+[ext_resource type="PackedScene" path="res://ambiente.tscn" id="94_amb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bdww1"]
 size = Vector2(327.11865, 764.40674)
@@ -209,3 +210,5 @@ zoom = Vector2(0.41, 0.41)
 
 [node name="MenuPausa" parent="." instance=ExtResource("30_prbda")]
 
+[node name="Ambiente" parent="." instance=ExtResource("94_amb")]
+encierro = 0.8

@@ -1,14 +1,18 @@
 extends CharacterBody2D
 
 const DISTANCIA_INTERACCION := 150.0
+## Altura de los pies respecto del centro de Charlotte.
+const PIES := 55.0
+## Para que nada quede dibujado debajo del piso.
+const CAPA_BASE := 1000
 
 @export_group("Movimiento")
-@export var walk_speed: float = 350.0
-@export var run_speed: float = 600.0
+@export var walk_speed: float = 430.0
+@export var run_speed: float = 700.0
 ## Qué tan rápido llega a la velocidad máxima.
-@export var aceleracion: float = 2800.0
+@export var aceleracion: float = 3600.0
 ## Qué tan rápido frena al soltar las teclas.
-@export var frenado: float = 3600.0
+@export var frenado: float = 4800.0
 
 ## Mientras es true no camina ni interactúa (diálogos, hojas abiertas).
 var bloqueado: bool = false
@@ -35,6 +39,29 @@ func _ready() -> void:
 
 	# Esperar a que las puertas de la escena estén listas
 	_ubicar_al_entrar.call_deferred()
+
+	animated_sprite.frame_changed.connect(_pisar)
+	_ordenar_profundidad.call_deferred()
+
+
+# ==========================================
+# PROFUNDIDAD
+# ==========================================
+
+## Los muebles tapan a Charlotte si ella está detrás, y al revés.
+func _ordenar_profundidad() -> void:
+	for cuerpo in get_tree().current_scene.find_children("*", "StaticBody2D", true, false):
+		var forma := cuerpo.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		var dibujo: Node2D = cuerpo if cuerpo.is_in_group("npc") else cuerpo.get_parent()
+		if forma == null or dibujo == get_tree().current_scene or dibujo.is_in_group("salida"):
+			continue
+		var base := (forma.global_transform * forma.shape.get_rect()).end.y
+		dibujo.z_as_relative = false
+		dibujo.z_index = _capa(base)
+
+
+func _capa(altura: float) -> int:
+	return clampi(CAPA_BASE + int(altura), 1, 3999)
 
 
 # ==========================================
@@ -82,13 +109,17 @@ func _physics_process(delta: float) -> void:
 	var cambio := frenado if direccion == Vector2.ZERO else aceleracion
 
 	velocity = velocity.move_toward(direccion * velocidad_maxima, cambio * delta)
+	var antes := global_position
 	move_and_slide()
+	var rapidez := global_position.distance_to(antes) / delta
 
-	_animar(direccion, corriendo)
+	_animar(direccion, rapidez)
+	z_index = _capa(global_position.y + PIES)
 
 
-func _animar(direccion: Vector2, corriendo: bool) -> void:
-	if direccion == Vector2.ZERO:
+func _animar(direccion: Vector2, rapidez: float) -> void:
+	# Si empuja una pared se queda quieta en vez de caminar en el lugar
+	if direccion == Vector2.ZERO or rapidez < 40.0:
 		animated_sprite.speed_scale = 1.0
 		animated_sprite.play("Idle" + _mirando)
 		return
@@ -101,8 +132,14 @@ func _animar(direccion: Vector2, corriendo: bool) -> void:
 	elif not _mira_hacia(direccion):
 		_mirando = "Right" if direccion.x > 0.0 else "Left"
 
-	animated_sprite.speed_scale = 2.4 if corriendo else 1.5
+	# Los pasos acompañan a la velocidad real
+	animated_sprite.speed_scale = clampf(rapidez / walk_speed, 0.4, 2.0) * 1.8
 	animated_sprite.play(_mirando)
+
+
+func _pisar() -> void:
+	if animated_sprite.frame % 2 == 0 and not animated_sprite.animation.begins_with("Idle"):
+		Sonido.tocar("paso%d" % (1 + animated_sprite.frame / 2 % 2), randf_range(0.92, 1.08))
 
 
 func _mira_hacia(direccion: Vector2) -> bool:

@@ -26,13 +26,17 @@ func punto_aparicion() -> Marker2D:
 ## La usa el puzzle de la habitación.
 func bloquear(valor: bool) -> void:
 	bloqueada = valor
+	if has_node("Tope"):
+		$Tope/CollisionShape2D.set_deferred("disabled", not valor)
 	create_tween().tween_property(self, "modulate", Color(0.45, 0.4, 0.5) if valor else Color.WHITE, 0.4)
 
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and bloqueada:
+		Sonido.tocar("puerta_cerrada")
 		get_tree().call_group("puzzle", "avisar_puerta_cerrada")
 	elif body.is_in_group("player") and not Transicion.en_curso:
+		Sonido.tocar("puerta_abre")
 		body.save_data()
 		body.bloquear(true)
 		PlayerData.escena_anterior = get_tree().current_scene.scene_file_path

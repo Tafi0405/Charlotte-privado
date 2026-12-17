@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0pxtslannela"
-path="res://.godot/imported/IMG-20260603-WA0011.jpg-14b7dac7c601c5620944ac47e5854a9d.ctex"
+uid="uid://bkkhiytfdxtrb"
+path="res://.godot/imported/escena2.png-75b539ac7d13fb3265f7046ed0cb13c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/IMG-20260603-WA0011.jpg"
-dest_files=["res://.godot/imported/IMG-20260603-WA0011.jpg-14b7dac7c601c5620944ac47e5854a9d.ctex"]
+source_file="res://Assets/Cinematica/escena2.png"
+dest_files=["res://.godot/imported/escena2.png-75b539ac7d13fb3265f7046ed0cb13c8.ctex"]
 
 [params]
 

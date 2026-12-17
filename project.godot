@@ -24,6 +24,7 @@ config/icon="res://icon.svg"
 PlayerData="*res://PlayerData.gd"
 Ajustes="*res://ajustes.gd"
 Transicion="*res://transicion.gd"
+Sonido="*res://sonido.gd"
 
 [display]
 

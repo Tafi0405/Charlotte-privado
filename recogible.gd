@@ -3,6 +3,8 @@ extends Sprite2D
 ## Se puede poner en cualquier Sprite2D: crea solo su zona de interacción.
 
 @export var texto_aviso: String = "Recoger"
+## Nombre que se muestra al encontrarlo. Vacío: no se muestra.
+@export var nombre: String = ""
 ## Hasta qué distancia se alcanza.
 @export var radio: float = 110.0
 
@@ -23,6 +25,11 @@ func _ready() -> void:
 	zona.body_entered.connect(_on_body_entered)
 	zona.body_exited.connect(_on_body_exited)
 
+	# Brillo suave para distinguirlo de la basura
+	var brillo := create_tween().set_loops()
+	brillo.tween_property(self, "self_modulate", Color(1.35, 1.35, 1.2), 0.8)
+	brillo.tween_property(self, "self_modulate", Color.WHITE, 0.8)
+
 
 func _id() -> String:
 	return PlayerData.id_pieza(self)
@@ -30,6 +37,9 @@ func _id() -> String:
 
 func interactuar(jugador: Node) -> void:
 	jugador.alejarse(self)
+	Sonido.tocar("recoger")
+	if nombre != "":
+		get_tree().call_group("puzzle", "mostrar_objeto", texture, nombre)
 	PlayerData.encontrar(_id())
 	var tween := create_tween().set_parallel()
 	tween.tween_property(self, "modulate:a", 0.0, 0.3)

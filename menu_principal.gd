@@ -26,7 +26,7 @@ func _on_bjugar_pressed() -> void:
 		_nueva.text = "¿Borrar la anterior?"
 		return
 	PlayerData.nueva_partida()
-	Transicion.cambiar("res://mapa_mundo.tscn")
+	Transicion.cambiar("res://cinematica.tscn")
 
 
 func _cancelar_borrado() -> void:

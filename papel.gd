@@ -31,6 +31,7 @@ func _ready() -> void:
 func interactuar(jugador: Node) -> void:
 	_jugador = jugador
 	_jugador.bloquear(true)
+	Sonido.tocar("papel")
 	dibujo_grande.visible = true
 	set_process_input(true)
 	if es_pieza:

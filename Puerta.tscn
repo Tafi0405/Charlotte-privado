@@ -4,7 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://byfuhrek6cqle" path="res://Assets/Puerta.png" id="2_rwbow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nswx8"]
-size = Vector2(271, 338)
+size = Vector2(271, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tope"]
+size = Vector2(290, 200)
 
 [node name="Area2D" type="Area2D"]
 script = ExtResource("1_qc2o3")
@@ -13,5 +16,12 @@ script = ExtResource("1_qc2o3")
 texture = ExtResource("2_rwbow")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0.5, -59)
+position = Vector2(0.5, 20)
 shape = SubResource("RectangleShape2D_nswx8")
+
+[node name="Tope" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tope"]
+position = Vector2(0, 95)
+shape = SubResource("RectangleShape2D_tope")
+disabled = true

@@ -4,7 +4,7 @@ extends RigidBody2D
 @export var altura_cabeza: float = 60.0
 ## Inclinación máxima en grados. Se cae 5 grados antes de llegar.
 @export var inclinacion_maxima: float = 30.0
-@export var sensibilidad_equilibrio: float = 0.06
+@export var sensibilidad_equilibrio: float = 0.05
 @export var velocidad_equilibrio: float = 3.0
 
 var jugador: CharacterBody2D = null

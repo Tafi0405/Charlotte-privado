@@ -186,12 +186,29 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_y8cb7"]
-radius = 59.0
+[sub_resource type="CapsuleShape2D" id="CircleShape2D_y8cb7"]
+radius = 18.0
+height = 80.0
+
+[sub_resource type="Gradient" id="Gradient_sombra"]
+offsets = PackedFloat32Array(0.35, 1)
+colors = PackedColorArray(0, 0, 0, 0.35, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="Textura_sombra"]
+gradient = SubResource("Gradient_sombra")
+width = 110
+height = 40
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Charlotte" type="CharacterBody2D" unique_id=1344139425]
 motion_mode = 1
 script = ExtResource("1_uk6mj")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(3, 52)
+texture = SubResource("Textura_sombra")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=452334594]
 position = Vector2(3, -72)
@@ -200,11 +217,14 @@ sprite_frames = SubResource("SpriteFrames_im502")
 animation = &"IdleUp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1851679859]
+position = Vector2(3, 38)
+rotation = 1.5707964
 shape = SubResource("CircleShape2D_y8cb7")
 
 [node name="Aviso" type="Label" parent="."]
 visible = false
-z_index = 50
+z_index = 4000
+z_as_relative = false
 offset_right = 40.0
 offset_bottom = 23.0
 theme_type_variation = &"Aviso"
