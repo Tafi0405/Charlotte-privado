@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://npc.gd" id="1"]
 [ext_resource type="AudioStream" path="res://Sonidos/sebastien_broma.ogg" id="broma"]
+[ext_resource type="Texture2D" path="res://Assets/Sebastien_caminar_provisorio.png" id="3"]
 [ext_resource type="Texture2D" path="res://Assets/Sebastien_provisorio.png" id="2"]
 
 [sub_resource type="AtlasTexture" id="f0"]
@@ -12,14 +13,6 @@ region = Rect2(0, 0, 512, 512)
 atlas = ExtResource("2")
 region = Rect2(512, 0, 512, 512)
 
-[sub_resource type="AtlasTexture" id="f2"]
-atlas = ExtResource("2")
-region = Rect2(1024, 0, 512, 512)
-
-[sub_resource type="AtlasTexture" id="f3"]
-atlas = ExtResource("2")
-region = Rect2(1536, 0, 512, 512)
-
 [sub_resource type="AtlasTexture" id="f4"]
 atlas = ExtResource("2")
 region = Rect2(0, 512, 512, 512)
@@ -28,14 +21,6 @@ region = Rect2(0, 512, 512, 512)
 atlas = ExtResource("2")
 region = Rect2(512, 512, 512, 512)
 
-[sub_resource type="AtlasTexture" id="f6"]
-atlas = ExtResource("2")
-region = Rect2(1024, 512, 512, 512)
-
-[sub_resource type="AtlasTexture" id="f7"]
-atlas = ExtResource("2")
-region = Rect2(1536, 512, 512, 512)
-
 [sub_resource type="AtlasTexture" id="p0"]
 atlas = ExtResource("2")
 region = Rect2(0, 1024, 512, 512)
@@ -43,6 +28,70 @@ region = Rect2(0, 1024, 512, 512)
 [sub_resource type="AtlasTexture" id="p1"]
 atlas = ExtResource("2")
 region = Rect2(512, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="c00"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c01"]
+atlas = ExtResource("3")
+region = Rect2(320, 0, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c02"]
+atlas = ExtResource("3")
+region = Rect2(640, 0, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c03"]
+atlas = ExtResource("3")
+region = Rect2(960, 0, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c04"]
+atlas = ExtResource("3")
+region = Rect2(1280, 0, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c05"]
+atlas = ExtResource("3")
+region = Rect2(1600, 0, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c06"]
+atlas = ExtResource("3")
+region = Rect2(1920, 0, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c07"]
+atlas = ExtResource("3")
+region = Rect2(2240, 0, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c10"]
+atlas = ExtResource("3")
+region = Rect2(0, 512, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c11"]
+atlas = ExtResource("3")
+region = Rect2(320, 512, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c12"]
+atlas = ExtResource("3")
+region = Rect2(640, 512, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c13"]
+atlas = ExtResource("3")
+region = Rect2(960, 512, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c14"]
+atlas = ExtResource("3")
+region = Rect2(1280, 512, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c15"]
+atlas = ExtResource("3")
+region = Rect2(1600, 512, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c16"]
+atlas = ExtResource("3")
+region = Rect2(1920, 512, 320, 512)
+
+[sub_resource type="AtlasTexture" id="c17"]
+atlas = ExtResource("3")
+region = Rect2(2240, 512, 320, 512)
 
 [sub_resource type="SpriteFrames" id="cuadros"]
 animations = [{
@@ -64,20 +113,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("f6")
+"texture": SubResource("c10")
 }, {
 "duration": 1.0,
-"texture": SubResource("f5")
+"texture": SubResource("c11")
 }, {
 "duration": 1.0,
-"texture": SubResource("f7")
+"texture": SubResource("c12")
 }, {
 "duration": 1.0,
-"texture": SubResource("f5")
+"texture": SubResource("c13")
+}, {
+"duration": 1.0,
+"texture": SubResource("c14")
+}, {
+"duration": 1.0,
+"texture": SubResource("c15")
+}, {
+"duration": 1.0,
+"texture": SubResource("c16")
+}, {
+"duration": 1.0,
+"texture": SubResource("c17")
 }],
 "loop": 1,
 "name": &"CaminarBien",
-"speed": 6.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -97,20 +158,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("f2")
+"texture": SubResource("c00")
 }, {
 "duration": 1.0,
-"texture": SubResource("f1")
+"texture": SubResource("c01")
 }, {
 "duration": 1.0,
-"texture": SubResource("f3")
+"texture": SubResource("c02")
 }, {
 "duration": 1.0,
-"texture": SubResource("f1")
+"texture": SubResource("c03")
+}, {
+"duration": 1.0,
+"texture": SubResource("c04")
+}, {
+"duration": 1.0,
+"texture": SubResource("c05")
+}, {
+"duration": 1.0,
+"texture": SubResource("c06")
+}, {
+"duration": 1.0,
+"texture": SubResource("c07")
 }],
 "loop": 1,
 "name": &"Caminar",
-"speed": 6.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -129,6 +202,18 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Gradient" id="g_sombra"]
+offsets = PackedFloat32Array(0.35, 1)
+colors = PackedColorArray(0, 0, 0, 0.35, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="t_sombra"]
+gradient = SubResource("g_sombra")
+width = 120
+height = 40
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [sub_resource type="CapsuleShape2D" id="cuerpo"]
 radius = 22.0
 height = 110.0
@@ -139,6 +224,10 @@ radius = 190.0
 [node name="Sebastien" type="StaticBody2D" groups=["npc"]]
 script = ExtResource("1")
 audio_final = ExtResource("broma")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(0, 51)
+texture = SubResource("t_sombra")
 
 [node name="Dibujo" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -72)
